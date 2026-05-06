@@ -1,0 +1,22 @@
+{
+  "name": "Guía AA — Acto y Procedimiento Administrativo",
+  "short_name": "Guía AA",
+  "description": "Herramienta de estudio para el Acto y Procedimiento Administrativo en Chile. Material del Prof. Eduardo Cordero Q. – PUCV 2020.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#061A10",
+  "theme_color": "#061A10",
+  "orientation": "any",
+  "lang": "es-CL",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgZmlsbD0iIzA2MUExMCIgcng9IjI0Ii8+PHRleHQgeD0iOTYiIHk9IjExMiIgZm9udC1zaXplPSI4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzM0RDM5OSI+8J+TlTwvdGV4dD48L3N2Zz4=",
+      "sizes": "192x192", "type": "image/svg+xml", "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education"],
+  "shortcuts": [
+    { "name": "Flashcards", "url": "./index.html#flashcards", "description": "Tarjetas de memorización" },
+    { "name": "Vicios del Acto", "url": "./index.html#vicios", "description": "Causales de nulidad" }
+  ]
+}

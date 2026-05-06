@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<meta name="theme-color" content="#061A10"/>
+<meta name="description" content="Guía de estudio: Acto y Procedimiento Administrativo — Prof. Eduardo Cordero Q. PUCV 2020"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Guía AA"/>
+<title>Guía AA — Acto y Procedimiento Administrativo</title>
+<link rel="manifest" href="manifest.json"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{
+  --bg:    #061A10;
+  --bg2:   #0A2218;
+  --bg3:   #0F2D20;
+  --card:  #132E1E;
+  --em:    #34D399;
+  --em2:   #6EE7B7;
+  --em-dim:#166534;
+  --gold:  #F59E0B;
+  --gold2: #FCD34D;
+  --red:   #DC2626;
+  --blue:  #3B82F6;
+  --purp:  #8B5CF6;
+  --text:  #ECFDF5;
+  --muted: #6EE7B7;
+  --muted2:#4B7A5F;
+  --border:#1F4A30;
+  --lgreen:#D1FAE5;
+  --lred:  #FEE2E2;
+  --lblue: #DBEAFE;
+  --lgold: #FEF3C7;
+  --lpurp: #EDE9FE;
+}
+*{box-sizing:border-box}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;overflow-x:hidden}
+h1,h2,h3,.display{font-family:'DM Serif Display',Georgia,serif}
+.em{color:var(--em)} .gold{color:var(--gold)} .muted{color:var(--muted2)}
+
+/* HEADER */
+.app-header{background:rgba(6,26,16,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;padding:.65rem 1rem}
+.app-container{max-width:900px;margin:0 auto;padding:0 1rem}
+
+/* NAV */
+.nav-scroll{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.nav-scroll::-webkit-scrollbar{display:none}
+.nav-tab{white-space:nowrap;padding:.4rem .85rem;border-radius:9999px;font-size:.82rem;color:var(--muted2);cursor:pointer;transition:all .2s;border:1px solid transparent;background:none;font-family:'DM Sans',sans-serif}
+.nav-tab:hover{color:var(--text);background:var(--bg3)}
+.nav-tab.active{color:var(--em);border-color:var(--em-dim);background:rgba(52,211,153,.07)}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;transition:border-color .2s}
+.card:hover{border-color:var(--em-dim)}
+.card-em{border-color:var(--em-dim);background:rgba(52,211,153,.05)}
+.card-gold{border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.05)}
+.card-red{border-color:rgba(220,38,38,.35);background:rgba(220,38,38,.05)}
+.card-blue{border-color:rgba(59,130,246,.35);background:rgba(59,130,246,.05)}
+.card-purp{border-color:rgba(139,92,246,.35);background:rgba(139,92,246,.05)}
+
+/* NORM PILL */
+.norm-pill{display:inline-flex;align-items:center;gap:.3rem;background:rgba(52,211,153,.1);color:var(--em);border:1px solid var(--em-dim);border-radius:9999px;padding:.18rem .55rem;font-size:.73rem}
+
+/* BADGES */
+.badge{display:inline-block;padding:.12rem .5rem;border-radius:4px;font-size:.72rem;font-weight:600}
+.badge-em{background:rgba(52,211,153,.15);color:var(--em2)}
+.badge-gold{background:rgba(245,158,11,.15);color:var(--gold2)}
+.badge-red{background:rgba(220,38,38,.15);color:#FCA5A5}
+.badge-blue{background:rgba(59,130,246,.15);color:#93C5FD}
+.badge-purp{background:rgba(139,92,246,.15);color:#C4B5FD}
+.badge-gray{background:rgba(107,114,128,.15);color:#9CA3AF}
+
+/* DIVIDER */
+.sec-div{display:flex;align-items:center;gap:.75rem;margin:1.5rem 0 1rem}
+.sec-div::before,.sec-div::after{content:'';flex:1;height:1px;background:var(--border)}
+.sec-div span{font-family:'DM Serif Display',serif;color:var(--em);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em}
+
+/* FLASHCARD */
+.fc-scene{perspective:1000px}
+.fc-inner{position:relative;width:100%;min-height:200px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.fc-inner.flipped{transform:rotateY(180deg)}
+.fc-front,.fc-back{position:absolute;width:100%;min-height:200px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:1.75rem;display:flex;flex-direction:column;justify-content:center}
+.fc-front{background:var(--card);border:1px solid var(--border)}
+.fc-back{background:linear-gradient(135deg,#051A10 0%,#0A2218 100%);border:1px solid var(--em-dim);transform:rotateY(180deg)}
+
+/* PROGRESS */
+.pbar{height:4px;background:var(--border);border-radius:9999px;overflow:hidden}
+.pfill{height:100%;background:linear-gradient(90deg,var(--em) 0%,var(--em2) 100%);border-radius:9999px;transition:width .5s ease}
+
+/* TIMELINE */
+.tl-item{position:relative;padding-left:2rem;padding-bottom:1.5rem}
+.tl-item::before{content:'';position:absolute;left:.4rem;top:0;bottom:0;width:2px;background:var(--border)}
+.tl-item:last-child::before{bottom:auto;height:1.25rem}
+.tl-dot{position:absolute;left:0;top:.15rem;width:.85rem;height:.85rem;border-radius:50%;border:2px solid var(--bg)}
+
+/* QUIZ */
+.qopt{width:100%;text-align:left;padding:.7rem 1rem;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--text);cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;font-size:.9rem}
+.qopt:hover:not(:disabled){border-color:var(--em-dim);background:var(--card)}
+.qopt.correct{border-color:#16a34a;background:rgba(22,163,74,.15);color:#86efac}
+.qopt.wrong{border-color:var(--red);background:rgba(220,38,38,.15);color:#fca5a5}
+.qopt.disabled{opacity:.5;cursor:default}
+
+/* SEARCH */
+.srch{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.6rem 1rem .6rem 2.5rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s}
+.srch:focus{border-color:var(--em-dim)}
+.srch::placeholder{color:var(--muted2)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:9999px}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp .33s ease forwards}
+
+/* MOBILE NAV */
+@media(max-width:640px){.bot-nav{display:flex}.top-tabs{display:none!important}body{padding-bottom:4.5rem}}
+@media(min-width:641px){.bot-nav{display:none}.top-tabs{display:flex}}
+.bot-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(6,26,16,.97);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:.5rem 0 calc(.5rem + env(safe-area-inset-bottom));z-index:50;justify-content:space-around}
+.bnav-btn{display:flex;flex-direction:column;align-items:center;gap:.2rem;color:var(--muted2);background:none;border:none;cursor:pointer;font-size:.62rem;font-family:'DM Sans',sans-serif;padding:.25rem .75rem;transition:color .2s;min-width:3rem}
+.bnav-btn.active{color:var(--em)}
+.bnav-btn svg{width:1.2rem;height:1.2rem}
+
+/* TABLE */
+.cmp-table{width:100%;border-collapse:collapse;font-size:.84rem}
+.cmp-table th{background:rgba(52,211,153,.08);color:var(--em);padding:.5rem .75rem;text-align:left;font-weight:600;font-family:'DM Serif Display',serif;border-bottom:1px solid var(--border)}
+.cmp-table td{padding:.5rem .75rem;border-bottom:1px solid rgba(31,74,48,.5);vertical-align:top;color:var(--text)}
+.cmp-table tr:last-child td{border-bottom:none}
+.cmp-table tr:hover td{background:rgba(255,255,255,.02)}
+
+/* HOME MODULE BTN */
+.hmod{display:flex;flex-direction:column;gap:.5rem;padding:1.1rem;border-radius:12px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;text-align:left;transition:all .22s}
+.hmod:hover{border-color:var(--em-dim);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.hmod:hover .mod-arr{opacity:1;transform:translateX(0)}
+.mod-arr{opacity:0;transform:translateX(-4px);transition:all .2s;margin-left:auto}
+
+/* CHIP */
+.chip{padding:.3rem .75rem;border-radius:9999px;font-size:.78rem;border:1px solid var(--border);background:var(--bg3);color:var(--muted2);cursor:pointer;transition:all .2s;white-space:nowrap}
+.chip.active{background:rgba(52,211,153,.08);border-color:var(--em-dim);color:var(--em)}
+
+/* STAT */
+.stat-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center}
+.stat-num{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--em);line-height:1.1}
+
+/* ART BOX */
+.art-box{background:rgba(52,211,153,.05);border-left:3px solid var(--em);padding:.75rem 1rem;border-radius:0 8px 8px 0;font-size:.88rem;font-style:italic;margin:.75rem 0}
+
+/* HERO */
+.mod-hero{background:linear-gradient(135deg,var(--bg2) 0%,var(--bg3) 100%);border:1px solid var(--border);border-radius:16px;padding:2rem 1.5rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.mod-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(52,211,153,.06) 0%,transparent 70%)}
+
+/* VICIO CARD */
+.vicio-card{border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.vicio-hdr{padding:.75rem 1rem;font-family:'DM Serif Display',serif;font-size:1rem;color:#fff}
+.vicio-body{padding:1rem;background:var(--card)}
+
+/* OFFLINE */
+#offline-bar{display:none;background:rgba(220,38,38,.9);text-align:center;padding:.33rem;font-size:.78rem;color:#fff}
+
+/* INSTALL */
+#install-banner{display:none;position:fixed;bottom:5rem;left:1rem;right:1rem;background:var(--card);border:1px solid var(--em-dim);border-radius:12px;padding:1rem;z-index:100;animation:fadeUp .3s ease;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+
+/* TOAST */
+#toast{position:fixed;bottom:5.5rem;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--em-dim);border-radius:8px;padding:.5rem 1rem;font-size:.85rem;color:var(--em);z-index:200;opacity:0;transition:opacity .3s;pointer-events:none}
+
+/* CTN BTN */
+.ctn-btn{padding:.6rem 1.2rem;border-radius:8px;font-weight:600;font-size:.88rem;cursor:pointer;font-family:'DM Serif Display',serif;transition:all .2s}
+.btn-em{background:linear-gradient(135deg,var(--em),var(--em2));color:var(--bg);border:none}
+.btn-outline{background:none;border:1px solid var(--border);color:var(--muted2)}
+.btn-outline:hover{border-color:var(--em-dim);color:var(--em)}
+</style>
+</head>
+<body>
+
+<div id="offline-bar">⚡ Sin conexión — Usando versión guardada</div>
+<div id="toast"></div>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="app-container">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 shrink-0">
+        <span style="font-size:1.35rem">📋</span>
+        <div>
+          <div class="font-bold text-sm" style="font-family:'DM Serif Display',serif;color:var(--em);line-height:1.1">Guía AA</div>
+          <div class="text-xs" style="color:var(--muted2)">Cordero · PUCV</div>
+        </div>
+      </div>
+      <nav class="nav-scroll top-tabs flex gap-1" style="flex:1;justify-content:flex-end">
+        <button class="nav-tab active" onclick="showView('home')">Inicio</button>
+        <button class="nav-tab" onclick="showView('concepto')">Concepto</button>
+        <button class="nav-tab" onclick="showView('elementos')">Elementos</button>
+        <button class="nav-tab" onclick="showView('efectos')">Efectos</button>
+        <button class="nav-tab" onclick="showView('vicios')">Vicios</button>
+        <button class="nav-tab" onclick="showView('procedimiento')">Procedimiento</button>
+        <button class="nav-tab" onclick="showView('flashcards')">Flashcards</button>
+        <button class="nav-tab" onclick="showView('quiz')">Quiz</button>
+      </nav>
+      <div class="shrink-0 hidden sm:block" style="min-width:80px">
+        <div class="text-xs text-right mb-1" style="color:var(--muted2)">Progreso <span id="prog-pct" class="em">0%</span></div>
+        <div class="pbar"><div class="pfill" id="prog-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="app-container py-5">
+
+<!-- ═══════════════════════════════════════════════════════════════
+     HOME
+═══════════════════════════════════════════════════════════════ -->
+<div id="view-home" class="fu">
+  <div class="mod-hero">
+    <div style="position:relative;z-index:1">
+      <div class="flex items-start justify-between flex-wrap gap-3">
+        <div>
+          <p class="text-xs uppercase tracking-widest mb-1" style="color:var(--muted2);font-family:'DM Serif Display',serif">Material Docente · Prof. Eduardo Cordero Q.</p>
+          <h1 class="text-2xl sm:text-3xl font-bold mb-2" style="color:var(--text)">La Actuación Formal<br/>de la Administración</h1>
+          <p style="color:var(--muted2);font-size:.9rem;max-width:500px">Acto y Procedimiento Administrativo — PUCV 2020. Sistema de estudio para examen de grado.</p>
+        </div>
+        <div style="font-size:5rem;opacity:.12">📋</div>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-4">
+        <span class="norm-pill">Art. 3° LBPA</span>
+        <span class="norm-pill">Ley 19.880</span>
+        <span class="norm-pill">Art. 7° CPR</span>
+        <span class="norm-pill">Art. 53 LBPA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="grid grid-cols-3 gap-3 mb-5">
+    <div class="stat-card"><div class="stat-num">6</div><div class="text-xs mt-1 muted">Vicios de nulidad</div></div>
+    <div class="stat-card"><div class="stat-num">12</div><div class="text-xs mt-1 muted">Principios LBPA</div></div>
+    <div class="stat-card"><div class="stat-num" id="home-best">—</div><div class="text-xs mt-1 muted">Mejor puntaje quiz</div></div>
+  </div>
+
+  <div class="sec-div"><span>Módulos de Estudio</span></div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <button class="hmod" onclick="showView('concepto')">
+      <div class="flex items-center gap-2">
+        <span style="font-size:1.4rem">📖</span>
+        <div><div class="font-bold em" style="font-family:'DM Serif Display',serif">Concepto y Clasificaciones</div><div class="text-xs muted">Art. 3° LBPA · 6 características · 6 clasificaciones</div></div>
+        <svg class="mod-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </button>
+    <button class="hmod" onclick="showView('elementos')">
+      <div class="flex items-center gap-2">
+        <span style="font-size:1.4rem">⚙️</span>
+        <div><div class="font-bold em" style="font-family:'DM Serif Display',serif">Elementos del Acto</div><div class="text-xs muted">Subjetivos · Objetivos · Formales</div></div>
+        <svg class="mod-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </button>
+    <button class="hmod" onclick="showView('efectos')">
+      <div class="flex items-center gap-2">
+        <span style="font-size:1.4rem">⚡</span>
+        <div><div class="font-bold em" style="font-family:'DM Serif Display',serif">Efectos y Extinción</div><div class="text-xs muted">Validez · Ejecutoriedad · Extinción</div></div>
+        <svg class="mod-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </button>
+    <button class="hmod" onclick="showView('vicios')">
+      <div class="flex items-center gap-2">
+        <span style="font-size:1.4rem">⚠️</span>
+        <div><div class="font-bold em" style="font-family:'DM Serif Display',serif">Vicios y Nulidad</div><div class="text-xs muted">6 causales · Invalidación · Conservación</div></div>
+        <svg class="mod-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </button>
+    <button class="hmod" onclick="showView('procedimiento')">
+      <div class="flex items-center gap-2">
+        <span style="font-size:1.4rem">🔄</span>
+        <div><div class="font-bold em" style="font-family:'DM Serif Display',serif">Procedimiento Administrativo</div><div class="text-xs muted">Ley 19.880 · Principios · Silencio · Recursos</div></div>
+        <svg class="mod-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </button>
+    <button class="hmod" onclick="showView('flashcards')">
+      <div class="flex items-center gap-2">
+        <span style="font-size:1.4rem">🃏</span>
+        <div><div class="font-bold em" style="font-family:'DM Serif Display',serif">Flashcards</div><div class="text-xs muted">Memorización activa de todos los temas</div></div>
+        <svg class="mod-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </button>
+  </div>
+
+  <div class="sec-div mt-5"><span>Definición Legal</span></div>
+  <div class="card card-em">
+    <p class="text-xs uppercase tracking-widest mb-2" style="color:var(--muted2)">Art. 3° LBPA — Ley N° 19.880</p>
+    <p style="font-size:.95rem;font-style:italic;line-height:1.75">"Para efectos de esta ley se entenderá por acto administrativo las <strong style="color:var(--em)">decisiones formales</strong> que emitan los órganos de la Administración del Estado en las cuales se contienen <strong style="color:var(--em)">declaraciones de voluntad</strong>, realizadas en el ejercicio de una <strong style="color:var(--em)">potestad pública</strong>."</p>
+    <p class="mt-3 text-xs muted">Los actos administrativos gozan de presunción de legalidad, de <strong style="color:var(--text)">imperio</strong> y <strong style="color:var(--text)">exigibilidad</strong> frente a sus destinatarios, desde su entrada en vigencia, autorizando su <strong style="color:var(--text)">ejecución de oficio</strong> por la autoridad administrativa.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CONCEPTO
+═══════════════════════════════════════════════════════════════ -->
+<div id="view-concepto" class="fu hidden">
+  <h2 class="text-2xl font-bold mb-1">Concepto y Clasificaciones</h2>
+  <p class="text-sm mb-4 muted">Definición legal · Características · 6 clasificaciones del acto administrativo</p>
+
+  <div class="sec-div"><span>6 Características del Acto Administrativo</span></div>
+  <div id="caract-list" class="grid gap-3 sm:grid-cols-2"></div>
+
+  <div class="sec-div mt-5"><span>Clasificaciones</span></div>
+  <div class="card overflow-x-auto">
+    <h3 class="font-bold mb-3">6 Criterios de Clasificación</h3>
+    <table class="cmp-table">
+      <thead><tr><th>Criterio</th><th>Tipos</th><th>Relevancia Práctica</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Contenido de la declaración</strong></td><td>De voluntad / De juicio (dictamen) / De constancia o conocimiento</td><td>Determina qué tipos de actuaciones son actos administrativos y cuál es su régimen. Los de voluntad crean, modifican o extinguen situaciones jurídicas; los de constancia certifican hechos.</td></tr>
+        <tr><td><strong>Efectos en el destinatario</strong></td><td>Favorables / Desfavorables (gravosos)</td><td>Efectos cruciales: los favorables NO se pueden revocar si crean derechos adquiridos (art. 61 a LBPA); los desfavorables NO tienen efecto retroactivo (art. 52 LBPA) y exigen audiencia previa.</td></tr>
+        <tr><td><strong>Número de destinatarios</strong></td><td>Generales (publicación en DO) / Individuales (notificación)</td><td>Determina el modo de publicidad: los de efectos generales se publican en el Diario Oficial; los individuales se notifican (art. 45 LBPA). Sin notificación/publicación no producen efectos.</td></tr>
+        <tr><td><strong>Forma de producir efectos</strong></td><td>Unilaterales / Bilaterales</td><td>Los unilaterales producen efectos independientemente de la voluntad del destinatario (ej.: sanción); los bilaterales requieren aceptación del destinatario (ej.: nombramiento de funcionario).</td></tr>
+        <tr><td><strong>Posición procedimental</strong></td><td>Terminales o de resolución / De trámite (de curso o que ponen término anormal)</td><td>Los de trámite son en general NO impugnables. Solo se impugnan cuando determinan la imposibilidad de continuar el procedimiento o producen indefensión (principio de impugnabilidad, art. 15 LBPA).</td></tr>
+        <tr><td><strong>Requisitos formales</strong></td><td>Fundados (motivados) / No fundados</td><td>Deben estar motivados: el acto terminal (art. 41 inc. 4°), actos de trámite que pongan término al procedimiento (art. 14), actos que afecten derechos y los que resuelvan recursos (art. 11 inc. 2° LBPA).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-div mt-5"><span>Actos Favorables vs. Desfavorables — Diferencias Clave</span></div>
+  <div class="grid gap-3 sm:grid-cols-2">
+    <div class="card card-em">
+      <p class="font-bold em mb-2" style="font-family:'DM Serif Display',serif">Actos FAVORABLES</p>
+      <div class="grid gap-2 text-sm">
+        <div>✅ <strong>Retroactividad posible:</strong> pueden producir efectos retroactivos si no lesionan derechos de terceros (art. 52 LBPA)</div>
+        <div>✅ <strong>No revocables</strong> si declaran o crean derechos adquiridos legítimamente (art. 61 a) LBPA)</div>
+        <div>⚠️ <strong>Principio de confianza legítima:</strong> el acto favorable ilegal puede mantener efectos si el destinatario está de buena fe y tiene derechos adquiridos en su patrimonio</div>
+      </div>
+    </div>
+    <div class="card card-red">
+      <p class="font-bold mb-2" style="font-family:'DM Serif Display',serif;color:#FCA5A5">Actos DESFAVORABLES (Gravosos)</p>
+      <div class="grid gap-2 text-sm">
+        <div>❌ <strong>Sin efecto retroactivo:</strong> no pueden tener efecto retroactivo (art. 52 LBPA)</div>
+        <div>✅ <strong>Revocables:</strong> pueden ser revocados por mérito (art. 61 b) y c) LBPA)</div>
+        <div>⚠️ <strong>Audiencia previa obligatoria:</strong> exige audiencia del afectado como requisito esencial (art. 19 N°3 CPR, garantía de racional y justo procedimiento)</div>
+        <div>✅ <strong>Siempre invalidables:</strong> el acto desfavorable ilegal siempre puede ser invalidado (art. 53 LBPA)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     ELEMENTOS
+═══════════════════════════════════════════════════════════════ -->
+<div id="view-elementos" class="fu hidden">
+  <h2 class="text-2xl font-bold mb-1">Elementos del Acto Administrativo</h2>
+  <p class="text-sm mb-4 muted">Subjetivos · Objetivos · Formales — cada elemento tiene un vicio correlativo</p>
+
+  <!-- Subjetivos -->
+  <div class="sec-div"><span>Elementos Subjetivos</span></div>
+  <div class="grid gap-3">
+    <div class="card">
+      <div class="flex gap-3">
+        <div style="font-size:1.6rem;width:2.2rem;text-align:center">🏛️</div>
+        <div style="flex:1">
+          <div class="flex items-center gap-2 flex-wrap mb-1">
+            <h3 class="font-bold" style="font-family:'DM Serif Display',serif">Órgano de la Administración del Estado</h3>
+            <span class="badge badge-red">Vicio: No hay acto admvo.</span>
+          </div>
+          <p style="font-size:.87rem;color:var(--muted2)">El acto debe emanar de un órgano que forme parte de la Administración del Estado conforme al art. 1° LBGAE y art. 2° LBPA. Excluye entidades dependientes de otros poderes (Congreso, Poder Judicial), entidades privadas aunque tengan participación pública, Banco Central y empresas públicas creadas por ley.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="flex gap-3">
+        <div style="font-size:1.6rem;width:2.2rem;text-align:center">👤</div>
+        <div style="flex:1">
+          <div class="flex items-center gap-2 flex-wrap mb-1">
+            <h3 class="font-bold" style="font-family:'DM Serif Display',serif">Investidura Regular</h3>
+            <span class="badge badge-red">Vicio: Investidura irregular → Nulidad (art. 7° CPR)</span>
+          </div>
+          <p style="font-size:.87rem;color:var(--muted2)">Procedimiento por el cual una persona natural pasa a ser titular de un órgano público y puede imputarle sus actuaciones a la persona jurídica pública. Exigida por el art. 7° inc. 1° CPR: "previa investidura regular de sus integrantes".</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="flex gap-3">
+        <div style="font-size:1.6rem;width:2.2rem;text-align:center">📐</div>
+        <div style="flex:1">
+          <div class="flex items-center gap-2 flex-wrap mb-1">
+            <h3 class="font-bold" style="font-family:'DM Serif Display',serif">Competencia</h3>
+            <span class="badge badge-red">Vicio: Incompetencia → Nulidad (art. 7° CPR)</span>
+          </div>
+          <p style="font-size:.87rem;color:var(--muted2)">Ámbito de atribuciones que la ley entrega al órgano administrativo. Criterios: <strong style="color:var(--text)">materia</strong> (ministerios), <strong style="color:var(--text)">territorio</strong> (nacional, regional, comunal), <strong style="color:var(--text)">grado o jerarquía</strong>, <strong style="color:var(--text)">tiempo</strong> (pro tempore, caducidad) y <strong style="color:var(--text)">sujetos</strong>.</p>
+          <div class="mt-2 p-2 rounded text-xs" style="background:var(--bg3);border:1px solid var(--border);color:var(--muted2)">Art. 7° CPR: "Los órganos del Estado actúan válidamente previa investidura regular de sus integrantes, <strong style="color:var(--text)">dentro de su competencia</strong> y en la forma que prescriba la ley."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Objetivos -->
+  <div class="sec-div mt-5"><span>Elementos Objetivos</span></div>
+  <div class="grid gap-3">
+    <div class="card">
+      <div class="flex gap-3">
+        <div style="font-size:1.6rem;width:2.2rem;text-align:center">📋</div>
+        <div style="flex:1">
+          <div class="flex items-center gap-2 flex-wrap mb-1">
+            <h3 class="font-bold" style="font-family:'DM Serif Display',serif">Motivos (Causa)</h3>
+            <span class="badge badge-red">Vicio: Ausencia o ilegalidad de motivos</span>
+          </div>
+          <p style="font-size:.87rem;color:var(--muted2)">Antecedentes de hecho y de derecho necesarios para la dictación del acto. Los motivos siempre son objetivos: están previstos por la ley. Los vicios en los motivos pueden ser:</p>
+          <div class="grid gap-1.5 mt-2">
+            <div class="p-2 rounded text-xs" style="background:var(--bg3);border:1px solid var(--border)"><strong style="color:var(--gold)">Ausencia de motivos:</strong> <span class="muted">no concurren los presupuestos de hecho o de derecho necesarios. Ej.: sanción por hecho inexistente.</span></div>
+            <div class="p-2 rounded text-xs" style="background:var(--bg3);border:1px solid var(--border)"><strong style="color:var(--gold)">Falsedad de los hechos:</strong> <span class="muted">ej.: traslado de funcionario basado en solicitud que no existió (caso Blanchard — Hauriou).</span></div>
+            <div class="p-2 rounded text-xs" style="background:var(--bg3);border:1px solid var(--border)"><strong style="color:var(--gold)">Ilegalidad de los motivos:</strong> <span class="muted">interpretación errónea de la ley, o errónea calificación jurídica de los hechos.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="flex gap-3">
+        <div style="font-size:1.6rem;width:2.2rem;text-align:center">🎯</div>
+        <div style="flex:1">
+          <div class="flex items-center gap-2 flex-wrap mb-1">
+            <h3 class="font-bold" style="font-family:'DM Serif Display',serif">Objeto</h3>
+            <span class="badge badge-red">Vicio: Ilegalidad del objeto</span>
+          </div>
+          <p style="font-size:.87rem;color:var(--muted2)">Manifestación concreta de la potestad: la declaración de voluntad, juicio o constancia. El objeto debe ser: <strong style="color:var(--text)">(a) lícito</strong> (conforme al ordenamiento), <strong style="color:var(--text)">(b) determinado</strong> (o determinable) y <strong style="color:var(--text)">(c) posible</strong> física y jurídicamente.</p>
+          <div class="mt-2 grid gap-1.5">
+            <div class="p-2 rounded text-xs" style="background:var(--bg3);border:1px solid var(--border)"><strong style="color:var(--gold)">Violación de ley en el fondo:</strong> <span class="muted">el acto contradice lo prescrito por la ley.</span></div>
+            <div class="p-2 rounded text-xs" style="background:var(--bg3);border:1px solid var(--border)"><strong style="color:var(--gold)">Irretroactividad:</strong> <span class="muted">art. 57 LBPA: irretroactividad salvo efectos favorables para los destinatarios.</span></div>
+            <div class="p-2 rounded text-xs" style="background:var(--bg3);border:1px solid var(--border)"><strong style="color:var(--gold)">Violación de principios generales:</strong> <span class="muted">igualdad, no discriminación arbitraria, proporcionalidad, buena fe.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="flex gap-3">
+        <div style="font-size:1.6rem;width:2.2rem;text-align:center">🧭</div>
+        <div style="flex:1">
+          <div class="flex items-center gap-2 flex-wrap mb-1">
+            <h3 class="font-bold" style="font-family:'DM Serif Display',serif">Fin</h3>
+            <span class="badge badge-red">Vicio: Desviación de poder</span>
+          </div>
+          <p style="font-size:.87rem;color:var(--muted2)">El interés público específico que la ley asigna a la actuación. Si el acto se dicta para satisfacer un interés distinto al previsto por la norma, se produce la <strong style="color:var(--em)">desviación de poder</strong>. Es el vicio más difícil de probar, pues es interno a la voluntad del órgano.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formales -->
+  <div class="sec-div mt-5"><span>Elementos Formales</span></div>
+  <div class="card">
+    <h3 class="font-bold mb-3" style="font-family:'DM Serif Display',serif">Requisitos Formales del Acto Terminal</h3>
+    <div class="grid gap-2">
+      <div style="display:flex;gap:.75rem;padding:.75rem;border-radius:8px;border:1px solid var(--border);background:var(--bg3)">
+        <span style="color:var(--em);font-weight:700;min-width:1.5rem">a)</span>
+        <div class="text-sm"><strong>Denominación formal:</strong> <span class="muted">Decreto supremo (DS) o resolución. La ley puede autorizar otras denominaciones (decreto alcaldicio, decreto universitario).</span></div>
+      </div>
+      <div style="display:flex;gap:.75rem;padding:.75rem;border-radius:8px;border:1px solid var(--border);background:var(--bg3)">
+        <span style="color:var(--em);font-weight:700;min-width:1.5rem">b)</span>
+        <div class="text-sm"><strong>Numeración, lugar y fecha:</strong> <span class="muted">Identificación formal del acto.</span></div>
+      </div>
+      <div style="display:flex;gap:.75rem;padding:.75rem;border-radius:8px;border:1px solid var(--border);background:var(--bg3)">
+        <span style="color:var(--em);font-weight:700;min-width:1.5rem">c)</span>
+        <div class="text-sm"><strong>Motivación (fundamentos):</strong> <span class="muted"><em>Vistos</em> (motivos de derecho) y <em>Considerando</em> (motivos de hecho). Exigida por art. 41 inc. 4° LBPA para el acto terminal.</span></div>
+      </div>
+      <div style="display:flex;gap:.75rem;padding:.75rem;border-radius:8px;border:1px solid var(--border);background:var(--bg3)">
+        <span style="color:var(--em);font-weight:700;min-width:1.5rem">d)</span>
+        <div class="text-sm"><strong>Decisión (objeto):</strong> <span class="muted">Expresado con las fórmulas "decreto" o "resuelvo", según corresponda.</span></div>
+      </div>
+      <div style="display:flex;gap:.75rem;padding:.75rem;border-radius:8px;border:1px solid var(--border);background:var(--bg3)">
+        <span style="color:var(--em);font-weight:700;min-width:1.5rem">e)</span>
+        <div class="text-sm"><strong>Firma de la autoridad competente:</strong> <span class="muted">Los DS deben firmarse por el Presidente de la República y el Ministro respectivo (art. 35 CPR). En algunos casos, por todos los ministros.</span></div>
+      </div>
+      <div style="display:flex;gap:.75rem;padding:.75rem;border-radius:8px;border:1px solid var(--border);background:var(--bg3)">
+        <span style="color:var(--em);font-weight:700;min-width:1.5rem">f)</span>
+        <div class="text-sm"><strong>Firma del ministro de fe:</strong> <span class="muted">Subsecretario en DS; secretario municipal en decreto alcaldicio.</span></div>
+      </div>
+      <div style="display:flex;gap:.75rem;padding:.75rem;border-radius:8px;border:1px solid var(--border);background:var(--bg3)">
+        <span style="color:var(--em);font-weight:700;min-width:1.5rem">g)</span>
+        <div class="text-sm"><strong>Recursos procedentes:</strong> <span class="muted">Debe indicar los recursos que procedan, el órgano ante el que se presentan y el plazo para interponerlos.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     EFECTOS Y EXTINCIÓN
+═══════════════════════════════════════════════════════════════ -->
+<div id="view-efectos" class="fu hidden">
+  <h2 class="text-2xl font-bold mb-1">Efectos y Extinción del Acto</h2>
+  <p class="text-sm mb-4 muted">Validez · Ejecutoriedad · Ejecutividad · Firmeza · Suspensión · Extinción</p>
+
+  <!-- Conceptos clave -->
+  <div class="sec-div"><span>Distinciones Conceptuales Fundamentales</span></div>
+  <div class="card overflow-x-auto">
+    <table class="cmp-table">
+      <thead><tr><th>Concepto</th><th>Definición</th><th>Relevancia Práctica</th></tr></thead>
+      <tbody>
+        <tr><td><strong style="color:var(--em)">Validez</strong></td><td>La particular forma de existir que permite al acto proyectar su obligatoriedad. Un acto es válido si fue dictado conforme al ordenamiento jurídico.</td><td>Discutible mediante impugnación. La validez es independiente de la eficacia en los actos anulables.</td></tr>
+        <tr><td><strong style="color:var(--gold)">Ejecutoriedad (Eficacia)</strong></td><td>Los efectos jurídicos que produce el acto. Crea, modifica o extingue situaciones jurídicas respecto de la Admón. y sus destinatarios.</td><td>Art. 51 LBPA: "causan inmediata ejecutoriedad". No requiere que el acto esté firme para producir efectos.</td></tr>
+        <tr><td><strong style="color:var(--blue)">Ejecutividad</strong></td><td>La materialización efectiva de los efectos del acto. Permite a la Administración ejecutarlo de oficio (autotutela ejecutiva).</td><td>Art. 3° inc. final LBPA. Ej.: clausura de establecimiento, descuento de multa de remuneración del funcionario.</td></tr>
+        <tr><td><strong style="color:var(--purp)">Firmeza</strong></td><td>Condición que adquiere el acto una vez que han terminado los recursos administrativos o transcurrido el plazo para interponerlos.</td><td>Diferente de ejecutoriedad: el acto puede ejecutarse aunque no esté firme, salvo suspensión ordenada por la autoridad o el juez.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Efectos en el tiempo -->
+  <div class="sec-div mt-5"><span>Efectos del Acto en el Tiempo</span></div>
+  <div class="grid gap-3">
+    <div class="card card-em">
+      <h3 class="font-bold em mb-2" style="font-family:'DM Serif Display',serif">Regla General: Inmediata Ejecutoriedad</h3>
+      <div class="art-box">Art. 51 LBPA: "Los actos de la Administración Pública sujetos al Derecho Administrativo causan inmediata ejecutoriedad, salvo en aquellos casos en que una disposición establezca lo contrario o necesiten aprobación o autorización superior."</div>
+      <p class="text-sm muted">Los actos producen efectos desde que se dictan. Los decretos y resoluciones producen efectos jurídicos desde su <strong style="color:var(--text)">notificación</strong> (efectos individuales) o <strong style="color:var(--text)">publicación en el DO</strong> (efectos generales).</p>
+    </div>
+    <div class="card card-gold">
+      <h3 class="font-bold gold mb-2" style="font-family:'DM Serif Display',serif">Retroactividad del Acto Administrativo</h3>
+      <div class="art-box" style="border-color:var(--gold);background:rgba(245,158,11,.05)">Art. 52 LBPA: "Los actos administrativos no tendrán efecto retroactivo, salvo cuando produzcan consecuencias <strong>favorables para los interesados</strong> y no lesionen <strong>derechos de terceros</strong>."</div>
+      <p class="text-sm muted">La retroactividad es excepcional y de interpretación restrictiva. Se requiere copulativamente: (1) consecuencias favorables para el interesado y (2) que no lesione derechos de terceros. Jurisprudencia: Contraloría, Dictamen N°34.810, de 2006.</p>
+    </div>
+    <div class="card" style="border-color:rgba(59,130,246,.3)">
+      <h3 class="font-bold mb-2" style="font-family:'DM Serif Display',serif;color:#93C5FD">Suspensión del Acto Administrativo</h3>
+      <div class="art-box" style="border-color:var(--blue);background:rgba(59,130,246,.05)">Art. 57 LBPA: "La interposición de los recursos administrativos NO suspenderá la ejecución del acto impugnado. Con todo, la autoridad llamada a resolver el recurso, a petición fundada del interesado, podrá suspender la ejecución cuando el cumplimiento del acto recurrido pudiere causar <strong>daño irreparable</strong> o hacer imposible el cumplimiento de lo que se resolviere."</div>
+      <p class="text-sm muted">La suspensión puede ser ordenada por: (a) la autoridad administrativa dentro del procedimiento impugnatorio, a petición de parte; (b) el juez en vía jurisdiccional.</p>
+    </div>
+  </div>
+
+  <!-- Extinción -->
+  <div class="sec-div mt-5"><span>Formas de Extinción del Acto Administrativo</span></div>
+  <div id="extincion-list" class="grid gap-3"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     VICIOS Y NULIDAD
+═══════════════════════════════════════════════════════════════ -->
+<div id="view-vicios" class="fu hidden">
+  <h2 class="text-2xl font-bold mb-1">Vicios y Nulidad del Acto Administrativo</h2>
+  <p class="text-sm mb-4 muted">6 causales de nulidad · Principios de conservación y trascendencia · Invalidación</p>
+
+  <!-- Principios -->
+  <div class="sec-div"><span>Principios que Gobiernan la Nulidad</span></div>
+  <div class="grid gap-3 sm:grid-cols-3">
+    <div class="card card-em text-center">
+      <div style="font-size:1.6rem;margin-bottom:.5rem">⚖️</div>
+      <h4 class="font-bold em mb-1" style="font-family:'DM Serif Display',serif">No toda ilegalidad produce nulidad</h4>
+      <p class="text-xs muted">Art. 13 LBPA: El vicio de procedimiento o de forma solo afecta la validez del acto cuando recae en algún <strong style="color:var(--text)">requisito esencial</strong>.</p>
+    </div>
+    <div class="card card-gold text-center">
+      <div style="font-size:1.6rem;margin-bottom:.5rem">🔧</div>
+      <h4 class="font-bold gold mb-1" style="font-family:'DM Serif Display',serif">Principio de Conservación</h4>
+      <p class="text-xs muted">La invalidación parcial es posible: la parte inválida se separa si el resto del acto puede mantenerse de forma independiente.</p>
+    </div>
+    <div class="card card-blue text-center">
+      <div style="font-size:1.6rem;margin-bottom:.5rem">📏</div>
+      <h4 class="font-bold mb-1" style="font-family:'DM Serif Display',serif;color:#93C5FD">Principio de Proporcionalidad</h4>
+      <p class="text-xs muted">La nulidad debe ser proporcional a la gravedad del vicio. Los vicios no esenciales no producen nulidad. Se prefiere la anulabilidad sobre la nulidad de pleno derecho.</p>
+    </div>
+  </div>
+
+  <div class="sec-div mt-4"><span>6 Causales de Nulidad del Acto Administrativo</span></div>
+  <div id="vicios-list" class="grid gap-4"></div>
+
+  <!-- Invalidación -->
+  <div class="sec-div mt-5"><span>La Invalidación — Art. 53 LBPA</span></div>
+  <div class="card card-em">
+    <p class="text-xs uppercase tracking-widest mb-2 muted">Art. 53 LBPA</p>
+    <p class="text-sm italic mb-3" style="line-height:1.7">"La autoridad administrativa podrá, de oficio o a petición de parte, <strong style="color:var(--em)">invalidar los actos contrarios a derecho</strong>, previa audiencia del interesado, siempre que lo haga dentro de los <strong style="color:var(--em)">dos años</strong> contados desde la notificación o publicación del acto."</p>
+    <div class="grid gap-2 sm:grid-cols-2 text-sm">
+      <div class="p-2 rounded" style="background:var(--bg3);border:1px solid var(--border)"><strong style="color:var(--em)">¿Quién invalida?</strong><br/><span class="muted">La misma autoridad que dictó el acto (autotutela impugnatoria). De oficio o a petición de parte.</span></div>
+      <div class="p-2 rounded" style="background:var(--bg3);border:1px solid var(--border)"><strong style="color:var(--em)">¿Plazo?</strong><br/><span class="muted">2 años desde notificación o publicación del acto. Plazo de caducidad de la potestad invalidatoria.</span></div>
+      <div class="p-2 rounded" style="background:var(--bg3);border:1px solid var(--border)"><strong style="color:var(--em)">¿Audiencia previa?</strong><br/><span class="muted">Sí, siempre. Es requisito esencial (garantía del interesado).</span></div>
+      <div class="p-2 rounded" style="background:var(--bg3);border:1px solid var(--border)"><strong style="color:var(--em)">¿Impugnable?</strong><br/><span class="muted">El acto invalidatorio es siempre impugnable ante los Tribunales de Justicia en procedimiento breve y sumario.</span></div>
+    </div>
+  </div>
+
+  <!-- Invalidación vs Revocación -->
+  <div class="sec-div mt-5"><span>Invalidación vs. Revocación — Distinción Clave</span></div>
+  <div class="card overflow-x-auto">
+    <table class="cmp-table">
+      <thead><tr><th>Aspecto</th><th>Invalidación (Art. 53 LBPA)</th><th>Revocación (Art. 61 LBPA)</th></tr></thead>
+      <tbody>
+        <tr><td>Fundamento</td><td>Ilegalidad del acto (vicio de legalidad)</td><td>Mérito, oportunidad o conveniencia (cambio de política pública)</td></tr>
+        <tr><td>¿Cuándo opera?</td><td>Cuando el acto es contrario a Derecho</td><td>Cuando el acto es legal pero ya no es conveniente mantenerlo</td></tr>
+        <tr><td>¿Se requiere audiencia?</td><td class="badge badge-em">Sí, siempre</td><td>No necesariamente</td></tr>
+        <tr><td>Plazo</td><td>2 años desde notificación/publicación</td><td>Sin plazo especial</td></tr>
+        <tr><td>Efectos</td><td>Retroactivos (ex tunc): el acto nunca produjo efectos</td><td>Hacia el futuro (ex nunc): el acto cesa en sus efectos</td></tr>
+        <tr><td>¿Procede sobre actos favorables?</td><td>Sí, siempre. Pero con matices si hay buena fe y derechos adquiridos</td><td>NO si el acto declaró o creó derechos adquiridos legítimamente (art. 61 a)</td></tr>
+        <tr><td>Iniciativa</td><td>De oficio o a petición de parte</td><td>De oficio (autotutela)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PROCEDIMIENTO
+═══════════════════════════════════════════════════════════════ -->
+<div id="view-procedimiento" class="fu hidden">
+  <h2 class="text-2xl font-bold mb-1">Procedimiento Administrativo</h2>
+  <p class="text-sm mb-4 muted">Ley 19.880 · 12 Principios · Etapas · Silencio Administrativo · Recursos</p>
+
+  <!-- Contexto LBPA -->
+  <div class="card card-em mb-4">
+    <p class="text-xs uppercase tracking-widest mb-2 muted">Ley N° 19.880 — mayo 2003</p>
+    <p class="text-sm" style="line-height:1.7">Establece las bases de los procedimientos que rigen a los órganos de la Administración del Estado. Carácter <strong style="color:var(--em)">básico</strong> (aplica a todos los órganos) y <strong style="color:var(--em)">supletorio</strong> (cede ante leyes especiales con procedimiento propio). Modelo: Ley española 30/1992 (ya derogada).</p>
+  </div>
+
+  <!-- 12 Principios -->
+  <div class="sec-div"><span>12 Principios del Procedimiento Administrativo</span></div>
+  <div id="principios-list" class="grid gap-2 sm:grid-cols-2"></div>
+
+  <!-- Etapas del procedimiento -->
+  <div class="sec-div mt-5"><span>Etapas del Procedimiento Administrativo</span></div>
+  <div class="grid gap-3">
+    <div class="card">
+      <div class="flex gap-3">
+        <div style="background:var(--em-dim);color:var(--em);width:2.2rem;height:2.2rem;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0">1</div>
+        <div><h3 class="font-bold mb-1" style="font-family:'DM Serif Display',serif">Inicio</h3><p class="text-sm muted">De oficio (resolución fundada, art. 28) o a petición del interesado (solicitud escrita, art. 30). La solicitud debe contener: individualización del solicitante, hechos o razones que lo motivan, petición concreta, lugar de notificación, datos de identificación del trámite y firma.</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="flex gap-3">
+        <div style="background:var(--em-dim);color:var(--em);width:2.2rem;height:2.2rem;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0">2</div>
+        <div><h3 class="font-bold mb-1" style="font-family:'DM Serif Display',serif">Instrucción</h3><p class="text-sm muted">Fase central del procedimiento. Incluye: prueba (arts. 34-36), informes (art. 38: 10 días hábiles, urgente 3 días), información pública (arts. 39-40) y audiencia del interesado (art. 39: al menos 10 días antes de resolver).</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="flex gap-3">
+        <div style="background:var(--em-dim);color:var(--em);width:2.2rem;height:2.2rem;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0">3</div>
+        <div><h3 class="font-bold mb-1" style="font-family:'DM Serif Display',serif">Término o Finalización</h3><p class="text-sm muted"><strong style="color:var(--text)">Normal:</strong> resolución expresa fundada (art. 41 LBPA) o silencio administrativo. <strong style="color:var(--text)">Anormal:</strong> desistimiento del interesado, declaración de abandono, imposibilidad material sobreviniente, acuerdo u otras causas.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Silencio administrativo -->
+  <div class="sec-div mt-5"><span>Silencio Administrativo</span></div>
+  <div class="grid gap-3 sm:grid-cols-2">
+    <div class="card card-em">
+      <p class="font-bold em mb-1" style="font-family:'DM Serif Display',serif">✅ Silencio Positivo — Art. 64 LBPA</p>
+      <p class="text-sm muted mb-2">Transcurren más de <strong style="color:var(--text)">6 meses</strong> sin resolución expresa en procedimiento iniciado <strong style="color:var(--text)">a solicitud de parte</strong>.</p>
+      <p class="text-sm" style="background:rgba(52,211,153,.08);border:1px solid var(--em-dim);border-radius:6px;padding:.5rem;color:var(--text)"><strong>Efecto:</strong> SE ENTIENDE APROBADA la solicitud. El interesado puede solicitar un certificado al órgano (debe emitirse en 5 días hábiles).</p>
+      <p class="text-xs muted mt-2">⚠️ <strong>No opera cuando:</strong> la solicitud vulnera el ordenamiento, se requiere informe previo preceptivo, materias tributarias o aduaneras.</p>
+    </div>
+    <div class="card card-red">
+      <p class="font-bold mb-1" style="font-family:'DM Serif Display',serif;color:#FCA5A5">❌ Silencio Negativo — Art. 65 LBPA</p>
+      <p class="text-sm muted mb-2">Transcurren más de <strong style="color:var(--text)">6 meses</strong> sin resolución en procedimiento iniciado <strong style="color:var(--text)">de oficio</strong> que afecte derechos de los interesados.</p>
+      <p class="text-sm" style="background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.3);border-radius:6px;padding:.5rem;color:var(--text)"><strong>Efecto:</strong> SE TIENEN POR DESESTIMADAS las pretensiones del interesado. Habilita la interposición de recursos.</p>
+      <p class="text-xs muted mt-2">Opera de pleno derecho. No requiere certificación para acreditarse.</p>
+    </div>
+  </div>
+
+  <!-- Recursos administrativos -->
+  <div class="sec-div mt-5"><span>Recursos Administrativos — Tabla Comparativa</span></div>
+  <div class="card overflow-x-auto">
+    <table class="cmp-table">
+      <thead><tr><th>Recurso</th><th>Procedencia</th><th>Plazo</th><th>Autoridad</th><th>Resuelve en</th><th>Efecto suspensivo</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:var(--em)">Reposición<br/>(art. 59 LBPA)</strong></td>
+          <td>Contra cualquier acto administrativo</td>
+          <td><strong>5 días hábiles</strong> desde notificación</td>
+          <td>El mismo órgano que dictó el acto</td>
+          <td>30 días hábiles</td>
+          <td class="badge badge-red">No</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--gold)">Jerárquico<br/>(art. 59 LBPA)</strong></td>
+          <td>Subsidiario al de reposición o autónomo</td>
+          <td><strong>5 días hábiles</strong> desde notificación</td>
+          <td>Superior jerárquico del órgano que dictó el acto</td>
+          <td>30 días hábiles</td>
+          <td class="badge badge-red">No</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--purp)">Revisión Extraordinaria<br/>(art. 60 LBPA)</strong></td>
+          <td>Causales taxativas: error de hecho, documentos nuevos, resolución judicial que revela falsedad, prevaricación</td>
+          <td><strong>1 año</strong> desde que el acto quedó firme</td>
+          <td>Jefe superior del servicio</td>
+          <td>30 días hábiles</td>
+          <td class="badge badge-red">No</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--blue)">Invalidación<br/>(art. 53 LBPA)</strong></td>
+          <td>Acto ilegal (vicio de ilegalidad)</td>
+          <td><strong>2 años</strong> desde notificación/publicación</td>
+          <td>El mismo órgano que dictó el acto</td>
+          <td>Sin plazo expreso</td>
+          <td class="badge badge-gray">Decisión del órgano</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FLASHCARDS
+═══════════════════════════════════════════════════════════════ -->
+<div id="view-flashcards" class="fu hidden">
+  <h2 class="text-2xl font-bold mb-1">Flashcards</h2>
+  <p class="text-sm mb-4 muted">Toca la tarjeta para ver la respuesta · Marca como aprendida</p>
+
+  <div class="nav-scroll flex gap-2 pb-2 mb-4">
+    <button class="chip active" onclick="setDeck('caracteristicas',this)">Características</button>
+    <button class="chip" onclick="setDeck('vicios',this)">Vicios</button>
+    <button class="chip" onclick="setDeck('efectos',this)">Efectos/Extinción</button>
+    <button class="chip" onclick="setDeck('principios',this)">Principios</button>
+    <button class="chip" onclick="setDeck('recursos',this)">Recursos</button>
+    <button class="chip" onclick="setDeck('articulos',this)">Artículos</button>
+  </div>
+
+  <div class="flex items-center gap-3 mb-4">
+    <div class="pbar" style="flex:1"><div class="pfill" id="fc-prog" style="width:0%"></div></div>
+    <span id="fc-counter" class="text-sm muted" style="min-width:4rem;text-align:right">0 / 0</span>
+  </div>
+
+  <div class="fc-scene mb-4" onclick="flipCard()" style="cursor:pointer">
+    <div class="fc-inner" id="fc-inner">
+      <div class="fc-front">
+        <p class="text-xs uppercase tracking-widest mb-2 muted">▸ Concepto</p>
+        <h3 id="fc-front" class="text-xl font-bold" style="font-family:'DM Serif Display',serif;color:var(--text)">—</h3>
+        <p class="mt-3 text-xs muted">Toca para ver la respuesta →</p>
+      </div>
+      <div class="fc-back">
+        <p class="text-xs uppercase tracking-widest mb-2" style="color:var(--em)">▸ Definición</p>
+        <p id="fc-back" style="font-size:.92rem;line-height:1.7;color:var(--text)">—</p>
+        <div id="fc-norm" class="mt-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex gap-3 justify-center flex-wrap">
+    <button onclick="prevCard()" class="ctn-btn btn-outline">← Anterior</button>
+    <button onclick="markLearned()" id="btn-lrn" class="ctn-btn" style="background:rgba(52,211,153,.1);border:1px solid var(--em-dim);color:var(--em);cursor:pointer">○ Marcar aprendida</button>
+    <button onclick="nextCard()" class="ctn-btn btn-outline">Siguiente →</button>
+  </div>
+
+  <div class="sec-div mt-6"><span>Todas las Tarjetas</span></div>
+  <div id="fc-summary" class="grid gap-2"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     QUIZ
+═══════════════════════════════════════════════════════════════ -->
+<div id="view-quiz" class="fu hidden">
+  <div id="quiz-start">
+    <h2 class="text-2xl font-bold mb-1">Quiz de Examen de Grado</h2>
+    <p class="text-sm mb-5 muted">20 preguntas tipo examen oral · Acto y Procedimiento Administrativo</p>
+    <div class="card card-em mb-4">
+      <p class="font-bold mb-2" style="font-family:'DM Serif Display',serif">📋 Instrucciones</p>
+      <ul class="text-sm muted" style="line-height:1.9">
+        <li>▸ Selecciona la alternativa correcta en cada pregunta</li>
+        <li>▸ Se muestra la explicación al responder</li>
+        <li>▸ El puntaje final se guarda automáticamente</li>
+        <li>▸ Las preguntas se mezclan en cada intento</li>
+      </ul>
+    </div>
+    <div class="flex gap-3 items-center flex-wrap">
+      <button onclick="startQuiz()" class="ctn-btn btn-em">Iniciar Quiz →</button>
+      <span class="text-sm muted">Mejor puntaje: <span id="best-disp" class="em font-bold">—</span></span>
+    </div>
+  </div>
+
+  <div id="quiz-scr" class="hidden">
+    <div class="flex items-center justify-between mb-3">
+      <span id="q-num" class="text-sm muted">1 / 20</span>
+      <span id="q-pts" class="text-sm em font-bold">0 correctas</span>
+    </div>
+    <div class="pbar mb-5"><div class="pfill" id="q-prog" style="width:5%"></div></div>
+    <div class="card mb-4">
+      <div class="badge badge-em mb-3" id="q-tag">Concepto</div>
+      <h3 id="q-text" class="text-lg font-bold mb-1" style="font-family:'DM Serif Display',serif;line-height:1.4">—</h3>
+    </div>
+    <div id="q-opts" class="grid gap-2 mb-4"></div>
+    <div id="q-fb" class="hidden card mb-4"></div>
+    <button id="q-next" class="hidden w-full py-2.5 rounded-lg font-bold text-sm ctn-btn btn-em" onclick="nextQ()">Siguiente →</button>
+  </div>
+
+  <div id="quiz-res" class="hidden">
+    <div class="mod-hero text-center">
+      <div id="res-em" style="font-size:3.5rem;margin-bottom:.5rem">🏆</div>
+      <h2 id="res-pct" class="text-3xl font-bold em mb-2" style="font-family:'DM Serif Display',serif">—</h2>
+      <p id="res-msg" class="muted">—</p>
+    </div>
+    <div class="grid grid-cols-3 gap-3 mb-5">
+      <div class="stat-card"><div class="stat-num" id="r-ok">—</div><div class="text-xs mt-1 muted">Correctas</div></div>
+      <div class="stat-card"><div class="stat-num" id="r-err">—</div><div class="text-xs mt-1 muted">Incorrectas</div></div>
+      <div class="stat-card"><div class="stat-num" id="r-p">—</div><div class="text-xs mt-1 muted">Porcentaje</div></div>
+    </div>
+    <div class="sec-div"><span>Errores a Repasar</span></div>
+    <div id="r-errors" class="grid gap-3 mb-5"></div>
+    <button onclick="startQuiz()" class="ctn-btn btn-em w-full py-2.5">Intentar de nuevo →</button>
+  </div>
+</div>
+
+</main>
+
+<!-- Bottom nav (mobile) -->
+<nav class="bot-nav">
+  <button class="bnav-btn active" onclick="showView('home')" id="bn-home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Inicio
+  </button>
+  <button class="bnav-btn" onclick="showView('concepto')" id="bn-concepto">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    Concepto
+  </button>
+  <button class="bnav-btn" onclick="showView('vicios')" id="bn-vicios">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Vicios
+  </button>
+  <button class="bnav-btn" onclick="showView('flashcards')" id="bn-flashcards">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 12v.01"/><path d="M2 10h20"/></svg>
+    Cards
+  </button>
+  <button class="bnav-btn" onclick="showView('quiz')" id="bn-quiz">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+    Quiz
+  </button>
+</nav>
+
+<div id="install-banner">
+  <div class="flex items-start gap-3">
+    <span style="font-size:1.5rem">📲</span>
+    <div style="flex:1"><p class="font-bold text-sm mb-0.5 em" style="font-family:'DM Serif Display',serif">Instalar Guía AA</p><p class="text-xs muted">Instala la app para acceder offline.</p></div>
+    <button id="install-btn" class="ctn-btn btn-em text-xs py-1 px-3">Instalar</button>
+    <button onclick="document.getElementById('install-banner').style.display='none'" class="text-xs muted">✕</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════ DATA ═══════════════════════════════
+
+const CARACTERISTICAS = [
+  {icon:'📄',color:'rgba(52,211,153,.1)',ic:'var(--em)',title:'Es una decisión FORMAL',body:'Debe constar por escrito y estar suscrita por la autoridad competente, cumpliendo los requisitos formales previstos en la ley, incluyendo su fundamentación. Excepción: actos verbales en la administración militar.',norm:'Art. 5 LBPA (escrituración)'},
+  {icon:'🏛️',color:'rgba(59,130,246,.1)',ic:'#93C5FD',title:'Emana de un ÓRGANO DE LA ADMINISTRACIÓN',body:'Solo los órganos del Estado que forman parte de la Administración conforme al art. 1° LBGAE. Excluye: entidades del Poder Judicial, Congreso Nacional, Banco Central y empresas públicas creadas por ley.',norm:'Art. 2° LBPA + Art. 1° LBGAE'},
+  {icon:'⚡',color:'rgba(245,158,11,.1)',ic:'var(--gold)',title:'Es un acto de IMPERIO',body:'Se dicta en ejercicio de una potestad pública que debe estar expresamente atribuida por la ley. Refleja la posición privilegiada (autotutela) de la Administración frente al Derecho.',norm:'Art. 3° inc. final LBPA'},
+  {icon:'🔄',color:'rgba(139,92,246,.1)',ic:'#C4B5FD',title:'Exige PROCEDIMIENTO PREVIO',body:'Por regla general, para dictar el acto administrativo se requiere un procedimiento previo que garantice el cumplimiento de las etapas establecidas por la ley. Constituye también un requisito formal.',norm:'Ley 19.880 (procedimiento general)'},
+  {icon:'✅',color:'rgba(52,211,153,.1)',ic:'var(--em)',title:'Se PRESUME LEGAL',body:'Se presume legal o válido mientras no se pruebe lo contrario (presunción iuris tantum). Quien alega la ilegalidad debe acreditarla. Esto hace que la regla general sea la ANULABILIDAD, no la nulidad ipso iure.',norm:'Art. 3° inc. final LBPA — Dictamen CGR N° 1589/1957'},
+  {icon:'🚀',color:'rgba(245,158,11,.1)',ic:'var(--gold)',title:'Goza de EJECUTORIEDAD INMEDIATA',body:'Produce efectos jurídicos inmediatos desde su entrada en vigencia (notificación o publicación, según corresponda), autorizando su ejecución de oficio, salvo suspensión por la autoridad administrativa o judicial.',norm:'Arts. 3° inc. final y 51 LBPA'},
+];
+
+const VICIOS_DATA = [
+  {titulo:'A. Investidura Irregular',color:'#DC2626',bg:'rgba(220,38,38,.12)',
+   concepto:'Actúa en nombre del órgano una persona que no ha sido regularmente investida. La irregularidad puede ser originaria (nunca fue nombrada) o sobrevenida (el cargo caducó).',
+   fundamento:'Art. 7° inc. 1° CPR: "previa investidura regular de sus integrantes"',
+   requisitos:'El vicio existe cuando: (1) quien dictó el acto no tenía nombramiento válido; (2) o no había tomado posesión del cargo; (3) o el nombramiento fue declarado nulo.',
+   consecuencia:'Nulidad del acto. La "teoría del funcionario de hecho" puede atenuar los efectos cuando el funcionario actúa con apariencia de legitimidad y el administrado está de buena fe.',
+   ejemplo:'Resolución sancionatoria firmada por un Director (s) cuyo decreto de subrogación no estaba vigente.'},
+  {titulo:'B. Incompetencia',color:'#D97706',bg:'rgba(217,119,6,.12)',
+   concepto:'El órgano actúa fuera de las atribuciones que la ley le ha conferido. La competencia es el conjunto de funciones y atribuciones que un órgano puede ejercer legítimamente.',
+   fundamento:'Art. 7° inc. 1° CPR: "dentro de su competencia". Nadie puede atribuirse otra autoridad que la expresamente conferida por la Constitución o las leyes.',
+   requisitos:'Incompetencia material (actúa en materia ajena), territorial (actúa fuera de su ámbito geográfico) o de grado (decisión en nivel que no corresponde).',
+   consecuencia:'Nulidad. Si es manifiesta y flagrante → nulidad ipso iure. Si es relativa → puede sanearse por convalidación del órgano competente.',
+   ejemplo:'La Dirección del Trabajo fiscaliza una materia de competencia del SII. La ONEMI emite una resolución que compete al Ministerio de Salud.'},
+  {titulo:'C. Ausencia o Ilegalidad de los Motivos',color:'#0D9488',bg:'rgba(13,148,136,.12)',
+   concepto:'Los hechos o el derecho que justifican el acto no existen, son falsos, o son insuficientes para fundar la decisión. Ataca la causa del acto administrativo.',
+   fundamento:'Arts. 11 y 41 LBPA (deber de motivación). Art. 19 N°3 CPR (justo y racional procedimiento). Caso clásico: arrêt Blanchard del Consejo de Estado francés (traslado de funcionario basado en solicitud inexistente — Hauriou).',
+   requisitos:'(1) Ausencia de motivos: no concurren los presupuestos de hecho o de derecho; (2) Falsedad de los hechos; (3) Ilegalidad en los motivos: interpretación errónea de la ley o errónea calificación jurídica.',
+   consecuencia:'Nulidad del acto. El acto cae si sus hechos habilitantes no existen o son falsos. También cuando la motivación es omitida siendo obligatoria.',
+   ejemplo:'Sanción por "abandono de funciones" cuando los registros de asistencia acreditan que el funcionario concurrió a trabajar.'},
+  {titulo:'D. Ilegalidad del Objeto',color:'#8B5CF6',bg:'rgba(139,92,246,.12)',
+   concepto:'El contenido del acto es contrario al ordenamiento jurídico o materialmente imposible. El objeto debe ser lícito, determinado y posible física y jurídicamente.',
+   fundamento:'Arts. 6° y 7° CPR. Art. 7° LBPA (principio de legalidad). Normas sustantivas de cada materia.',
+   requisitos:'(a) Violación de ley en el fondo: el acto contradice lo prescrito por la ley; (b) Infracción del principio de irretroactividad (art. 57 LBPA, salvo efectos favorables); (c) Violación de principios generales: igualdad, proporcionalidad, buena fe.',
+   consecuencia:'Nulidad. Si el vicio es intrínseco al contenido del acto, es en principio no subsanable.',
+   ejemplo:'Resolución que otorga una concesión de playa en zona declarada área protegida intangible donde la ley prohíbe toda concesión.'},
+  {titulo:'E. Desviación de Poder',color:'#2563EB',bg:'rgba(37,99,235,.12)',
+   concepto:'La potestad es ejercida para una finalidad distinta de la prevista por la norma que la atribuye, aunque el acto sea formalmente legal. El fin del acto debe coincidir con el interés público específico de la norma.',
+   fundamento:'Principio de legalidad (arts. 6° y 7° CPR). Art. 2° LBPA. El fin de todo acto administrativo es la satisfacción del interés público previsto en la ley.',
+   requisitos:'Probar: (1) la norma atribuye la potestad para un fin específico; (2) el acto fue dictado para un fin diferente (normalmente un fin particular o político); (3) elemento intencional (difícil de probar).',
+   consecuencia:'Nulidad del acto. Es el vicio más complejo de alegar y probar. La jurisprudencia acepta la prueba por indicios y presunciones.',
+   ejemplo:'Expropiación declarada por "obras de utilidad pública" pero los antecedentes del proceso muestran que el terreno beneficia a un privado vinculado a la autoridad.'},
+  {titulo:'F. Vicio de Forma',color:'#059669',bg:'rgba(5,150,105,.12)',
+   concepto:'Incumplimiento de los requisitos formales del acto (escrituración, motivación, firma, notificación) o del procedimiento previo exigido por ley.',
+   fundamento:'Art. 13 LBPA: "El vicio de procedimiento o de forma sólo afecta la validez del acto administrativo cuando recae en algún requisito esencial del mismo, sea que consista en la omisión de trámites esenciales o en la realización de éstos de modo diferente al prescrito por la ley."',
+   requisitos:'El vicio de forma produce nulidad SOLO cuando: (1) es esencial, es decir, su ausencia priva al acto de un requisito que la ley considera indispensable; (2) produce indefensión al particular; (3) no puede sanearse. Principios de conservación y trascendencia mitigan la nulidad.',
+   consecuencia:'Nulidad relativa (anulabilidad). Puede sanearse si el vicio no es esencial o el interesado no lo alega.',
+   ejemplo:'Sanción administrativa que no contiene los hechos imputados, los fundamentos jurídicos ni el recurso procedente. Vicio esencial que produce indefensión total.'},
+];
+
+const PRINCIPIOS_DATA = [
+  {art:'Art. 5',nom:'Escrituración',desc:'El procedimiento se realiza por escrito o soportes electrónicos. Excepcional: actos verbales en administración militar, con constancia posterior.',color:'var(--em)'},
+  {art:'Art. 6',nom:'Gratuidad',desc:'El procedimiento administrativo es gratuito para los interesados, salvo excepción legal expresa.',color:'var(--gold)'},
+  {art:'Art. 7',nom:'Celeridad',desc:'El procedimiento se tramitará con economía de medios sin dilaciones. Implica el impulso de oficio por parte de la Administración.',color:'var(--blue)'},
+  {art:'Art. 8',nom:'Conclusivo',desc:'Todo procedimiento debe resolverse de forma expresa o por silencio administrativo. Prohíbe el abandono del expediente.',color:'var(--purp)'},
+  {art:'Art. 9',nom:'Economía procedimental',desc:'Los actos de trámite se acumulan para resolver en la resolución final, salvo que pongan término al procedimiento.',color:'var(--em)'},
+  {art:'Art. 10',nom:'Contradictoriedad',desc:'Los interesados tienen derecho a presentar alegaciones, aportar documentos y hacerse oír antes de que se resuelva.',color:'#F87171'},
+  {art:'Art. 11',nom:'Imparcialidad',desc:'La Administración actúa con objetividad. Las decisiones deben basarse en los hechos y el derecho. Incluye el deber de motivación.',color:'var(--gold)'},
+  {art:'Art. 12',nom:'Abstención',desc:'Deber de abstención cuando existen causales de implicancia o recusación (taxativas). Su infracción puede producir nulidad del acto.',color:'#60A5FA'},
+  {art:'Art. 13',nom:'No formalización, conservación y trascendencia',desc:'El procedimiento no puede entorpecerse por exigencias formales innecesarias. Los vicios no esenciales no producen nulidad.',color:'var(--em)'},
+  {art:'Art. 14',nom:'Inexcusabilidad',desc:'La Administración está obligada a iniciar los procedimientos que le correspondan y a dictar resolución en todos los asuntos de su competencia.',color:'var(--purp)'},
+  {art:'Art. 15',nom:'Impugnabilidad',desc:'Todo acto administrativo es impugnable mediante los recursos del art. 59 LBPA, sin perjuicio de la vía judicial.',color:'#F59E0B'},
+  {art:'Art. 16',nom:'Transparencia y publicidad',desc:'El procedimiento es público. Los actos son de acceso para interesados y terceros conforme a la Ley 20.285 de Acceso a la Información.',color:'var(--blue)'},
+];
+
+const EXTINCION_DATA = [
+  {titulo:'Por causas OBJETIVAS',color:'var(--em)',items:[
+    {nom:'Consumación de efectos',desc:'El acto se agota una vez realizada la actividad para la que fue dictado. Ej.: permiso de construcción que se extingue una vez terminadas las obras.'},
+    {nom:'Verificación de modalidad',desc:'El acto estaba sujeto a un plazo (caducidad de efectos) o condición que determina su extinción. Ej.: nombramiento de funcionario suplente, que se extingue al nombrarse el titular.'},
+    {nom:'Desaparición del objeto o presupuesto',desc:'El bien, persona o situación sobre la que recaía el acto desaparece, haciendo imposible su cumplimiento.'},
+  ]},
+  {titulo:'Por decisión del DESTINATARIO',color:'var(--gold)',items:[
+    {nom:'Renuncia',desc:'El beneficiario del acto favorable renuncia a los derechos que este le confería. Solo opera en actos favorables.'},
+    {nom:'Desistimiento',desc:'El interesado se desiste del procedimiento administrativo antes de que concluya (art. 42 LBPA).'},
+  ]},
+  {titulo:'Por decisión de OTRO ÓRGANO DEL ESTADO',color:'var(--blue)',items:[
+    {nom:'Declaración de nulidad judicial',desc:'El tribunal declara la nulidad del acto mediante sentencia. Efectos retroactivos: el acto se tiene por nunca dictado.'},
+    {nom:'Declaración de inconstitucionalidad',desc:'El Tribunal Constitucional declara inconstitucional la norma legal que servía de fundamento al acto.'},
+  ]},
+  {titulo:'Por decisión de la propia ADMINISTRACIÓN',color:'var(--red)',items:[
+    {nom:'Revocación (art. 61 LBPA)',desc:'La Administración deja sin efecto el acto por razones de mérito, oportunidad o conveniencia. Opera hacia el futuro (ex nunc). No procede para actos que declaren o creen derechos adquiridos legítimamente.'},
+    {nom:'Invalidación (art. 53 LBPA)',desc:'La Administración anula el acto por ilegalidad. Opera retroactivamente (ex tunc). Plazo: 2 años desde notificación. Requiere audiencia previa del interesado.'},
+    {nom:'Decaimiento (art. 61 d) LBPA)',desc:'El acto pierde vigencia por el mero transcurso del tiempo, sin necesidad de acto expreso, cuando desaparecen los presupuestos que determinaron su dictación.'},
+  ]},
+];
+
+const FLASH_DECKS = {
+  caracteristicas: CARACTERISTICAS.map(c=>({front:c.title, back:c.body, norm:c.norm})),
+  vicios: VICIOS_DATA.map(v=>({front:v.titulo, back:v.concepto+'\n\nFundamento: '+v.fundamento, norm:'Vicio: '+v.consecuencia.split('.')[0]})),
+  efectos:[
+    {front:'Validez del acto administrativo',back:'La particular forma de existir que permite al acto proyectar su obligatoriedad. Un acto es válido si fue dictado conforme al ordenamiento jurídico. La validez es independiente de la eficacia en los actos anulables.',norm:'Concepto doctrinal — Bocanegra'},
+    {front:'Ejecutoriedad (Eficacia)',back:'Los efectos jurídicos que produce el acto sobre la Administración y sus destinatarios. Art. 51 LBPA: "causan inmediata ejecutoriedad". No requiere que el acto esté firme para producir efectos.',norm:'Arts. 3° inc. final y 51 LBPA'},
+    {front:'Ejecutividad (Autotutela ejecutiva)',back:'La materialización efectiva de los efectos del acto. Permite a la Administración ejecutarlo de oficio (autotutela ejecutiva) usando incluso la fuerza pública en casos previstos por ley. Ejemplo: clausura de establecimiento.',norm:'Art. 3° inc. final LBPA'},
+    {front:'Firmeza del acto',back:'Condición que adquiere el acto una vez que han terminado los recursos administrativos ordinarios o que ha transcurrido el plazo para interponerlos. Diferente de ejecutoriedad: el acto puede ejecutarse aunque no esté firme.',norm:'Dictámenes CGR N° 13.188/2009 y 42.003/2014'},
+    {front:'Retroactividad del acto',back:'Regla general: los actos NO tienen efecto retroactivo. Excepción: retroactividad favorable (art. 52 LBPA) cuando: (1) produce consecuencias favorables para los interesados y (2) no lesiona derechos de terceros.',norm:'Art. 52 LBPA — Dictamen CGR N° 34.810/2006'},
+    {front:'Suspensión del acto',back:'La interposición de recursos NO suspende la ejecución del acto (art. 57 LBPA). La suspensión puede ordenarla: (a) la autoridad administrativa (a petición del interesado, por daño irreparable) o (b) el juez en vía jurisdiccional.',norm:'Art. 57 LBPA + Art. 3° inc. final LBPA'},
+    {front:'Revocación (art. 61 LBPA)',back:'La Administración deja sin efecto el acto por razones de mérito, oportunidad o conveniencia. Opera hacia el futuro (ex nunc). NO procede para actos que declaren o creen derechos adquiridos legítimamente.',norm:'Art. 61 LBPA'},
+    {front:'Invalidación (art. 53 LBPA)',back:'La Administración anula el acto por ilegalidad. Opera retroactivamente (ex tunc). Plazo: 2 años desde notificación/publicación. Requiere audiencia previa del interesado. Siempre impugnable ante los tribunales.',norm:'Art. 53 LBPA'},
+  ],
+  principios: PRINCIPIOS_DATA.map(p=>({front:p.nom+' ('+p.art+')',back:p.desc,norm:p.art+' LBPA'})),
+  recursos:[
+    {front:'Recurso de Reposición',back:'Plazo: 5 días hábiles desde notificación. Ante el mismo órgano que dictó el acto. La autoridad resuelve en 30 días hábiles. No suspende la ejecución. Recurso ordinario.',norm:'Art. 59 LBPA'},
+    {front:'Recurso Jerárquico',back:'Plazo: 5 días hábiles desde notificación. Ante el superior jerárquico. Puede ser subsidiario al de reposición o autónomo. Resolución en 30 días hábiles. No suspende la ejecución.',norm:'Art. 59 LBPA'},
+    {front:'Recurso de Revisión Extraordinaria',back:'Plazo: 1 año desde que el acto quedó firme. Causales taxativas: error de hecho, documentos nuevos, resolución judicial que revela falsedad, prevaricación/cohecho. Ante el jefe superior del servicio.',norm:'Art. 60 LBPA'},
+    {front:'Invalidación (art. 53)',back:'Plazo: 2 años desde notificación/publicación. Por ilegalidad. De oficio o a petición de parte. Requiere audiencia previa. Puede ser total o parcial. El acto invalidatorio es siempre impugnable ante los tribunales.',norm:'Art. 53 LBPA'},
+    {front:'Silencio Positivo',back:'Transcurren más de 6 meses sin resolución expresa en procedimiento iniciado a solicitud de parte → SE APRUEBA la solicitud. El interesado puede solicitar certificado al órgano (emitirse en 5 días). No opera si la solicitud vulnera el ordenamiento.',norm:'Art. 64 LBPA'},
+    {front:'Silencio Negativo',back:'Transcurren más de 6 meses sin resolución en procedimiento iniciado de oficio que afecte derechos de los interesados → SE DESESTIMAN las pretensiones. Opera de pleno derecho. Habilita recursos administrativos y judiciales.',norm:'Art. 65 LBPA'},
+  ],
+  articulos:[
+    {front:'Art. 3° LBPA',back:'Concepto de acto administrativo: "las decisiones formales que emitan los órganos de la Administración del Estado en las cuales se contienen declaraciones de voluntad, realizadas en el ejercicio de una potestad pública." Los actos gozan de presunción de legalidad, de imperio y exigibilidad, autorizando su ejecución de oficio.',norm:'Ley N° 19.880 — art. central del acto administrativo'},
+    {front:'Art. 7° CPR',back:'Principio de juridicidad: Los órganos del Estado actúan válidamente (1) previa investidura regular, (2) dentro de su competencia, (3) en la forma que prescriba la ley. Todo acto en contravención ES NULO y origina las responsabilidades que la ley señale.',norm:'Constitución Política de la República'},
+    {front:'Art. 13 LBPA',back:'Principio de no formalización y trascendencia: "El vicio de procedimiento o de forma sólo afecta la validez del acto administrativo cuando recae en algún requisito esencial del mismo, sea que consista en la omisión de trámites esenciales o en la realización de éstos de modo diferente al prescrito por la ley."',norm:'Ley N° 19.880 — clave para la nulidad'},
+    {front:'Art. 41 LBPA',back:'La resolución terminal del procedimiento debe ser fundada: "La resolución que ponga fin al procedimiento decidirá las cuestiones planteadas por los interesados y aquellas otras derivadas del mismo. La resolución será fundada."',norm:'Ley N° 19.880 — requisito de motivación'},
+    {front:'Art. 51 LBPA',back:'Ejecutoriedad inmediata: "Los actos de la Administración Pública sujetos al Derecho Administrativo causan inmediata ejecutoriedad, salvo en aquellos casos en que una disposición establezca lo contrario o necesiten aprobación o autorización superior."',norm:'Ley N° 19.880 — efectos del acto'},
+    {front:'Art. 52 LBPA',back:'Retroactividad del acto: "Los actos administrativos no tendrán efecto retroactivo, salvo cuando produzcan consecuencias favorables para los interesados y no lesionen derechos de terceros."',norm:'Ley N° 19.880'},
+    {front:'Art. 53 LBPA',back:'Invalidación: "La autoridad administrativa podrá, de oficio o a petición de parte, invalidar los actos contrarios a derecho, previa audiencia del interesado, siempre que lo haga dentro de los dos años contados desde la notificación o publicación del acto."',norm:'Ley N° 19.880 — potestad invalidatoria'},
+    {front:'Art. 57 LBPA',back:'Suspensión: "La interposición de los recursos administrativos no suspenderá la ejecución del acto impugnado. Con todo, la autoridad llamada a resolver el recurso, a petición fundada del interesado, podrá suspender la ejecución cuando el cumplimiento pudiere causar daño irreparable."',norm:'Ley N° 19.880'},
+    {front:'Art. 61 LBPA',back:'Revocación: La Administración podrá revocar sus actos excepto cuando: (a) declaren o creen derechos adquiridos legítimamente; (b) su extinción esté determinada expresamente por otra forma en la ley; (c) por su naturaleza, la regulación legal del acto impida que sean dejados sin efecto.',norm:'Ley N° 19.880'},
+  ],
+};
+
+const QUIZ_QS = [
+  {tag:'Concepto',q:'¿Cuál es el concepto de acto administrativo según el artículo 3° de la LBPA?',opts:['Todo acto material o jurídico de la Administración del Estado','Las decisiones formales que emitan los órganos de la Administración del Estado, en las cuales se contienen declaraciones de voluntad, realizadas en el ejercicio de una potestad pública','Solo los decretos supremos firmados por el Presidente de la República','Las actuaciones materiales de los funcionarios públicos en ejercicio de sus cargos'],correct:1,explain:'El art. 3° LBPA define el acto administrativo como las decisiones formales que emitan los órganos de la Administración del Estado en las cuales se contienen declaraciones de voluntad, realizadas en ejercicio de una potestad pública. Excluye las actuaciones materiales.'},
+  {tag:'Efectos',q:'¿Desde cuándo producen efectos jurídicos los decretos y resoluciones, conforme al artículo 51 LBPA?',opts:['Desde que son firmados por la autoridad competente','Desde que son tomados razón por la Contraloría General de la República','Desde su notificación o publicación, según sean de contenido individual o general','Solo desde que quedan firmes y ejecutoriados'],correct:2,explain:'Art. 51 inc. 2° LBPA: "los decretos y las resoluciones producirán efectos jurídicos desde su notificación o publicación, según sean de contenido individual o general". La regla general es ejecutoriedad inmediata, pero el efecto respecto del destinatario surge desde la notificación.'},
+  {tag:'Nulidad',q:'¿Cuándo el vicio de procedimiento o de forma afecta la validez del acto administrativo, según el artículo 13 LBPA?',opts:['Siempre que haya cualquier vicio de forma, aunque sea menor','Solo cuando recae en algún requisito esencial del acto, ya sea por omisión de trámites esenciales o por su realización diferente a lo prescrito por la ley','Solo cuando el interesado lo alega expresamente en un recurso','Nunca, pues la forma no puede determinar la invalidez de un acto administrativo'],correct:1,explain:'Art. 13 LBPA (principio de trascendencia y conservación): "El vicio de procedimiento o de forma sólo afecta la validez del acto administrativo cuando recae en algún requisito esencial del mismo, sea que consista en la omisión de trámites esenciales o en la realización de éstos de modo diferente al prescrito por la ley."'},
+  {tag:'Elementos',q:'¿Cuáles son los tres elementos subjetivos del acto administrativo?',opts:['Motivos, objeto y finalidad','Órgano de la Administración del Estado, investidura regular y competencia','Forma, procedimiento y publicación','Declaración de voluntad, decisión formal y potestad pública'],correct:1,explain:'La doctrina (siguiendo la sistemática del negocio jurídico) clasifica los elementos subjetivos del acto administrativo en: (1) que emane de un órgano de la Administración del Estado, (2) la investidura regular del titular del órgano, y (3) la competencia del órgano para dictar el acto.'},
+  {tag:'Nulidad',q:'¿En qué consiste el vicio de desviación de poder?',opts:['El órgano actúa fuera de su competencia territorial','La potestad es ejercida para una finalidad distinta de la prevista por la norma que la atribuye, aunque el acto sea formalmente legal','El acto no está motivado con los antecedentes de hecho y de derecho','El órgano no tenía investidura regular al momento de dictar el acto'],correct:1,explain:'La desviación de poder es el vicio objetivo del acto que consiste en el ejercicio de la potestad para un fin distinto del previsto por la norma, es decir, se vulnera el elemento "fin" del acto administrativo. Es el vicio más difícil de probar porque es interno a la voluntad del órgano.'},
+  {tag:'Clasificaciones',q:'¿Qué diferencia fundamental existe entre los actos administrativos favorables y desfavorables en relación con la retroactividad?',opts:['Solo los actos desfavorables pueden tener efecto retroactivo','Los actos desfavorables no pueden tener efecto retroactivo; los favorables sí pueden tenerlo siempre que no lesionen derechos de terceros','Ambos tipos de actos pueden tener efecto retroactivo por igual','Ningún tipo de acto administrativo puede tener efecto retroactivo en ninguna circunstancia'],correct:1,explain:'Art. 52 LBPA: los actos administrativos no tendrán efecto retroactivo, salvo cuando "produzcan consecuencias favorables para los interesados y no lesionen derechos de terceros". Por tanto, los actos desfavorables NUNCA pueden ser retroactivos; los favorables pueden serlo en forma excepcional.'},
+  {tag:'Extinción',q:'¿En qué se diferencian la invalidación (art. 53 LBPA) y la revocación (art. 61 LBPA)?',opts:['Solo en el plazo para ejercer cada una','La invalidación procede por ilegalidad y opera retroactivamente; la revocación procede por mérito o conveniencia y opera hacia el futuro','La revocación requiere audiencia previa y la invalidación no','Ambas operan por las mismas causales pero ante órganos distintos'],correct:1,explain:'La distinción es fundamental: la INVALIDACIÓN procede por ilegalidad del acto (vicio jurídico) y tiene efectos retroactivos (ex tunc, como si el acto nunca hubiera existido); la REVOCACIÓN procede por razones de mérito, oportunidad o conveniencia (sin vicio jurídico) y opera hacia el futuro (ex nunc). Ambas requieren ser dictadas por el mismo órgano que emitió el acto.'},
+  {tag:'Procedimiento',q:'¿Qué dispone el artículo 57 LBPA respecto de la suspensión de los efectos del acto durante la tramitación de un recurso?',opts:['La interposición de un recurso administrativo suspende automáticamente la ejecución del acto','La interposición de recursos NO suspende la ejecución, pero la autoridad puede suspenderla a petición fundada del interesado cuando pueda causar daño irreparable','La interposición de recursos siempre suspende el acto durante 30 días hábiles','Solo el recurso jerárquico puede suspender la ejecución del acto impugnado'],correct:1,explain:'Art. 57 LBPA: la interposición de recursos administrativos NO suspende la ejecución del acto impugnado. No obstante, la autoridad llamada a resolver el recurso puede suspender la ejecución, a petición fundada del interesado, cuando el cumplimiento del acto pudiere causar daño irreparable o hacer imposible el cumplimiento de lo que se resolviere.'},
+  {tag:'Silencio',q:'¿Qué efecto produce el silencio administrativo positivo conforme al artículo 64 LBPA?',opts:['El procedimiento se archiva definitivamente','Se entiende aprobada la solicitud del interesado, quien puede solicitar un certificado al órgano','La autoridad debe resolver de forma desfavorable al interesado','El interesado pierde el derecho a obtener una resolución expresa'],correct:1,explain:'Art. 64 LBPA (silencio positivo): cuando transcurren más de 6 meses sin resolución expresa en un procedimiento iniciado a solicitud de parte, SE ENTIENDE APROBADA la solicitud. El interesado puede solicitar al órgano un certificado acreditando este silencio, que debe emitirse dentro de 5 días.'},
+  {tag:'Nulidad',q:'¿Cuál es el plazo que tiene la autoridad para invalidar un acto administrativo conforme al artículo 53 LBPA?',opts:['5 años contados desde que el acto quedó firme','Imprescriptible, ya que la nulidad de derecho público no prescribe','2 años contados desde la notificación o publicación del acto','1 año contado desde que tomó conocimiento del vicio'],correct:2,explain:'Art. 53 LBPA: la potestad invalidatoria caduca en DOS AÑOS contados desde la notificación o publicación del acto. Es un plazo de caducidad de la potestad (no de prescripción): si la Administración no invalida dentro de este plazo, pierde la facultad de hacerlo por esta vía.'},
+  {tag:'Clasificaciones',q:'¿Cuándo es impugnable un acto administrativo de mero trámite?',opts:['Nunca, porque los actos de trámite no son impugnables en ningún caso','Siempre, porque el principio de impugnabilidad se aplica a todo acto administrativo','Cuando determinen la imposibilidad de continuar el procedimiento o produzcan indefensión','Solo cuando hayan causado un daño económico al interesado'],correct:2,explain:'Art. 15 LBPA (principio de impugnabilidad): los actos de mero trámite son en general NO impugnables. Excepcionalmente son impugnables cuando: (1) determinen la imposibilidad de continuar el procedimiento (desistimiento, renuncia, prescripción, causa sobreviniente) o (2) produzcan indefensión al particular.'},
+  {tag:'Efectos',q:'¿Qué significa que los actos administrativos gozan de "autotutela declarativa"?',opts:['La Administración puede declarar la nulidad de sus propios actos sin intervención judicial','La Administración tiene la capacidad de crear, modificar o extinguir situaciones jurídicas de terceros de forma unilateral, sin necesidad de la intervención de los órganos jurisdiccionales','Los actos administrativos se presumen válidos hasta que se pruebe lo contrario','La Administración puede ejecutar materialmente sus decisiones usando la fuerza pública'],correct:1,explain:'La autotutela declarativa implica que la Administración goza de la potestad de crear, modificar o extinguir situaciones jurídicas de terceros de forma unilateral (aun contra su voluntad) sin necesidad de acudir a los tribunales. Se distingue de la autotutela ejecutiva, que es la facultad de materializar esas decisiones de forma coactiva.'},
+  {tag:'Elementos',q:'¿Qué es la "motivación" del acto administrativo y en qué se diferencia de los "motivos"?',opts:['Son sinónimos: ambos se refieren a los hechos que justifican el acto','Los motivos son los antecedentes de hecho y de derecho (elemento objetivo); la motivación es el requisito formal que exige expresar esos motivos en el texto del acto (Vistos y Considerandos)','La motivación es el fin del acto y los motivos son el objeto','Los motivos se prueban en juicio y la motivación es la expresión escrita de la voluntad del órgano'],correct:1,explain:'Distinción fundamental: los MOTIVOS son los antecedentes de hecho y de derecho que justifican la dictación del acto (elemento objetivo). La MOTIVACIÓN es el requisito formal que obliga a expresar esos motivos en el texto del acto: en los "Vistos" (motivos de derecho) y en los "Considerandos" (motivos de hecho). La falta de motivación cuando es exigida constituye un vicio de forma que puede producir la nulidad del acto.'},
+  {tag:'Principios',q:'¿En qué consiste el principio de imparcialidad establecido en el artículo 11 LBPA?',opts:['La Administración debe resolver todos los procedimientos en el mismo plazo','La Administración debe actuar con objetividad y las decisiones deben basarse en los hechos y el derecho, no en consideraciones personales; incluye el deber de motivación','El órgano debe abstenerse de conocer cuando exista un conflicto de intereses','La Administración debe dar igual trato a todos los interesados en el procedimiento'],correct:1,explain:'Art. 11 LBPA (principio de imparcialidad): la Administración debe actuar con objetividad. Las decisiones deben basarse en los hechos y el derecho, no en consideraciones personales. Este principio incluye el deber de motivación: los actos deben fundarse en los antecedentes que han tenido en vista para su dictación.'},
+  {tag:'Procedimiento',q:'¿Cuál es el plazo máximo para tramitar un procedimiento administrativo y qué ocurre si se excede?',opts:['No existe plazo máximo legal para los procedimientos administrativos','El plazo máximo es de 6 meses; si se excede en procedimientos iniciados a solicitud de parte, el interesado puede solicitar que se declare el silencio administrativo positivo (art. 64 LBPA)','El plazo máximo es de 30 días hábiles; si se excede, el acto se invalida automáticamente','El plazo es de 1 año; si se excede, el procedimiento se archiva de oficio'],correct:1,explain:'Art. 27 LBPA: el procedimiento no podrá exceder de 6 meses desde su iniciación hasta la resolución final. Si este plazo se excede en un procedimiento iniciado a solicitud de parte, el interesado puede alegar el silencio administrativo positivo (art. 64 LBPA), entendiéndose aprobada su solicitud.'},
+  {tag:'Clasificaciones',q:'¿Qué actos administrativos pueden tener efecto retroactivo conforme al artículo 52 LBPA?',opts:['Solo los decretos supremos emitidos por el Presidente de la República','Solo los actos favorables para los interesados que no lesionen derechos de terceros','Todo acto administrativo puede tener efecto retroactivo si la autoridad lo decide','Ningún acto administrativo puede tener efecto retroactivo en el ordenamiento chileno'],correct:1,explain:'Art. 52 LBPA: la retroactividad tiene carácter excepcional. Solo opera cuando el acto: (1) produce consecuencias favorables para los interesados Y (2) no lesiona derechos de terceros. Ambas condiciones son copulativas. La Contraloría ha señalado que esta excepción debe interpretarse y aplicarse restrictivamente.'},
+  {tag:'Nulidad',q:'¿Qué regla general establece la LBPA respecto del sistema de nulidad de los actos administrativos?',opts:['La regla general es la nulidad de pleno derecho (ipso iure)','La regla general es la anulabilidad, pues los actos se presumen legales y sus efectos se mantienen hasta que se declare su ilegalidad','La regla general es que los vicios siempre producen nulidad, sin excepción','Los actos administrativos son siempre válidos y solo pueden ser dejados sin efecto por la Administración'],correct:1,explain:'La LBPA establece la ANULABILIDAD como régimen general, partiendo de la presunción de legalidad de los actos (art. 3° inc. final). Los actos producen sus efectos mientras no se declare su ilegalidad. Solo en casos de violaciones groseras al ordenamiento (incompetencia manifiesta, vicio flagrante) podría hablarse de nulidad de pleno derecho o inexistencia del acto.'},
+  {tag:'Efectos',q:'¿Qué requisitos deben concurrir para que la Administración pueda proceder a la ejecución forzosa de un acto administrativo?',opts:['Solo que el acto esté firmado por la autoridad competente','Que exista un acto administrativo formal (título habilitante), que el acto no requiera aprobación superior pendiente y que haya sido debidamente notificado; no se requiere que el acto esté firme','Que el acto esté firme y no haya sido objeto de ningún recurso','Que el particular haya incumplido durante más de 30 días el deber contenido en el acto'],correct:1,explain:'Conforme al art. 50 y 51 LBPA, para la ejecución forzosa se requiere: (1) existencia de un acto administrativo formal que sirva de título habilitante (art. 50 LBPA); (2) que no requiera aprobación o autorización superior pendiente; y (3) que haya sido notificado previamente al interesado (art. 51 inc. 2°). NO se requiere que el acto esté firme: la interposición de recursos no suspende su ejecución (art. 57 LBPA).'},
+  {tag:'Nulidad',q:'¿Cuál es la consecuencia de la nulidad de pleno derecho (ipso iure) en contraste con la anulabilidad de un acto administrativo?',opts:['No existe diferencia: ambas producen los mismos efectos jurídicos','En la nulidad de pleno derecho, la validez y la eficacia están vinculadas: el acto nulo no puede producir efecto alguno; en la anulabilidad, la validez y la eficacia son independientes: el acto produce efectos hasta que se declare su ilegalidad','La anulabilidad es más grave que la nulidad de pleno derecho','Solo la anulabilidad requiere declaración judicial; la nulidad de pleno derecho requiere resolución de la Contraloría'],correct:1,explain:'En los actos nulos de pleno derecho (ipso iure) existe vinculación entre validez y eficacia: el acto nulo no puede producir efecto alguno desde su origen. En los actos anulables, validez y eficacia son conceptos independientes: el acto viciado produce sus efectos mientras no se declare su ilegalidad mediante resolución administrativa (invalidación) o sentencia judicial (nulidad). La regla general en Chile es la anulabilidad.'},
+  {tag:'Principios',q:'¿Qué establece el principio de conclusividad del procedimiento administrativo (art. 8 LBPA)?',opts:['El procedimiento debe concluir en el menor tiempo posible','Todo procedimiento administrativo debe resolverse de forma expresa o mediante los efectos del silencio administrativo; prohíbe el abandono del expediente','La Administración puede concluir el procedimiento cuando lo estime conveniente, sin necesidad de resolución','El principio solo aplica a los procedimientos iniciados a solicitud de parte'],correct:1,explain:'Art. 8 LBPA (principio conclusivo): todo procedimiento administrativo está destinado a culminar en una resolución, ya sea expresa o mediante el mecanismo del silencio administrativo (arts. 64 y 65 LBPA). Este principio prohíbe el abandono indefinido del expediente y es el fundamento del silencio administrativo como técnica jurídica.'},
+];
+
+// ═══════════════════════════ STATE ═══════════════════════════════
+
+let deckKey='caracteristicas',deckCards=[],deckIdx=0;
+let learned=new Set(JSON.parse(localStorage.getItem('aa_learned')||'[]'));
+let qqArr=[],qqIdx=0,qqScore=0,qqErrors=[],qqAnswered=false;
+
+// ═══════════════════════════ NAVIGATION ══════════════════════════
+
+function showView(v){
+  document.querySelectorAll('[id^="view-"]').forEach(el=>el.classList.add('hidden'));
+  const el=document.getElementById('view-'+v);
+  el.classList.remove('hidden'); el.classList.add('fu');
+  document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('active'));
+  const tab=document.querySelector(`.nav-tab[onclick="showView('${v}')"]`);
+  if(tab)tab.classList.add('active');
+  const bn=document.getElementById('bn-'+v);
+  if(bn)bn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(v==='flashcards')renderFlash();
+}
+
+// ═══════════════════════════ RENDER HELPERS ══════════════════════
+
+function renderCaract(){
+  const el=document.getElementById('caract-list');
+  if(!el)return;
+  el.innerHTML=CARACTERISTICAS.map((c,i)=>`
+    <div class="card" style="animation-delay:${i*.06}s">
+      <div class="flex gap-3">
+        <div style="background:${c.color};color:${c.ic};width:2.2rem;height:2.2rem;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">${c.icon}</div>
+        <div style="flex:1">
+          <h3 class="font-bold mb-1" style="font-family:'DM Serif Display',serif;color:${c.ic};font-size:.95rem">${c.title}</h3>
+          <p style="font-size:.85rem;color:var(--muted2)">${c.body}</p>
+          <span class="norm-pill mt-2 inline-block" style="font-size:.7rem">${c.norm}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderViciosView(){
+  const el=document.getElementById('vicios-list');
+  if(!el)return;
+  el.innerHTML=VICIOS_DATA.map((v,i)=>`
+    <div class="vicio-card" style="animation-delay:${i*.05}s">
+      <div class="vicio-hdr" style="background:${v.color}">${v.titulo}</div>
+      <div class="vicio-body">
+        <div class="grid gap-2">
+          <div class="text-sm"><strong style="color:var(--em)">Concepto:</strong> <span style="color:var(--muted2)">${v.concepto}</span></div>
+          <div class="text-sm"><strong style="color:var(--gold)">Fundamento:</strong> <span style="color:var(--muted2)">${v.fundamento}</span></div>
+          <div class="text-sm"><strong style="color:#93C5FD">Requisitos:</strong> <span style="color:var(--muted2)">${v.requisitos}</span></div>
+          <div class="text-sm"><strong style="color:#FCA5A5">Consecuencia:</strong> <span style="color:var(--muted2)">${v.consecuencia}</span></div>
+          <div class="p-2 rounded text-xs" style="background:var(--bg3);border:1px solid var(--border)">📌 <strong>Ejemplo:</strong> <span style="color:var(--muted2)">${v.ejemplo}</span></div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderPrincipios(){
+  const el=document.getElementById('principios-list');
+  if(!el)return;
+  el.innerHTML=PRINCIPIOS_DATA.map(p=>`
+    <div style="display:flex;gap:.75rem;padding:.75rem;border-radius:8px;border:1px solid var(--border);background:var(--bg3)">
+      <span class="norm-pill shrink-0" style="height:fit-content">${p.art}</span>
+      <div><strong style="color:${p.color};font-size:.9rem">${p.nom}</strong><p style="font-size:.82rem;color:var(--muted2);margin-top:.2rem">${p.desc}</p></div>
+    </div>
+  `).join('');
+}
+
+function renderExtincion(){
+  const el=document.getElementById('extincion-list');
+  if(!el)return;
+  el.innerHTML=EXTINCION_DATA.map(g=>`
+    <div class="card">
+      <h3 class="font-bold mb-3" style="font-family:'DM Serif Display',serif;color:${g.color}">${g.titulo}</h3>
+      <div class="grid gap-2">
+        ${g.items.map(it=>`
+          <div style="display:flex;gap:.75rem;padding:.6rem;border-radius:8px;border:1px solid var(--border);background:var(--bg3)">
+            <div style="width:.35rem;min-height:100%;background:${g.color};border-radius:4px;flex-shrink:0"></div>
+            <div><strong style="font-size:.88rem;color:var(--text)">${it.nom}</strong><p style="font-size:.82rem;color:var(--muted2)">${it.desc}</p></div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════ FLASHCARDS ══════════════════════════
+
+function setDeck(key,btn){
+  deckKey=key; deckIdx=0;
+  document.querySelectorAll('#view-flashcards .chip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('fc-inner').classList.remove('flipped');
+  renderFlash();
+}
+
+function renderFlash(){
+  deckCards=FLASH_DECKS[deckKey]||[];
+  updateCard(); renderFcSummary();
+}
+
+function updateCard(){
+  if(!deckCards.length)return;
+  const c=deckCards[deckIdx];
+  const k=`${deckKey}-${deckIdx}`;
+  document.getElementById('fc-front').textContent=c.front;
+  document.getElementById('fc-back').textContent=c.back;
+  const n=document.getElementById('fc-norm');
+  n.innerHTML=c.norm?`<span class="norm-pill" style="font-size:.7rem">${c.norm}</span>`:'';
+  const lc=[...Array(deckCards.length).keys()].filter(i=>learned.has(`${deckKey}-${i}`)).length;
+  document.getElementById('fc-counter').textContent=`${deckIdx+1} / ${deckCards.length}`;
+  document.getElementById('fc-prog').style.width=`${(lc/deckCards.length)*100}%`;
+  const b=document.getElementById('btn-lrn');
+  const isL=learned.has(k);
+  b.textContent=isL?'✓ Aprendida':'○ Marcar aprendida';
+  b.style.background=isL?'rgba(52,211,153,.25)':'rgba(52,211,153,.1)';
+  document.getElementById('fc-inner').classList.remove('flipped');
+}
+
+function flipCard(){document.getElementById('fc-inner').classList.toggle('flipped')}
+function nextCard(){deckIdx=(deckIdx+1)%deckCards.length;updateCard();renderFcSummary()}
+function prevCard(){deckIdx=(deckIdx-1+deckCards.length)%deckCards.length;updateCard();renderFcSummary()}
+function markLearned(){
+  const k=`${deckKey}-${deckIdx}`;
+  learned.has(k)?learned.delete(k):learned.add(k);
+  localStorage.setItem('aa_learned',JSON.stringify([...learned]));
+  updateCard(); renderFcSummary(); updateProg();
+  showToast(learned.has(k)?'✓ Marcada como aprendida':'Desmarcada');
+}
+
+function renderFcSummary(){
+  const el=document.getElementById('fc-summary');
+  if(!el)return;
+  el.innerHTML=deckCards.map((c,i)=>{
+    const lrn=learned.has(`${deckKey}-${i}`);
+    return `<div onclick="deckIdx=${i};updateCard();renderFcSummary()" style="padding:.6rem;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:.5rem;font-size:.85rem;background:${i===deckIdx?'rgba(52,211,153,.08)':'var(--bg3)'};border:1px solid ${i===deckIdx?'var(--em-dim)':lrn?'rgba(52,211,153,.25)':'var(--border)'}">
+      <span style="color:${lrn?'var(--em)':'var(--muted2)'};">${lrn?'✓':'○'}</span>
+      <span style="color:${lrn?'var(--muted2)':'var(--text)'}">${c.front}</span>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════ QUIZ ════════════════════════════════
+
+function startQuiz(){
+  qqArr=shuffle([...QUIZ_QS]);qqIdx=0;qqScore=0;qqErrors=[];
+  document.getElementById('quiz-start').classList.add('hidden');
+  document.getElementById('quiz-res').classList.add('hidden');
+  document.getElementById('quiz-scr').classList.remove('hidden');
+  renderQ();
+}
+
+function renderQ(){
+  const q=qqArr[qqIdx]; qqAnswered=false;
+  document.getElementById('q-num').textContent=`${qqIdx+1} / ${qqArr.length}`;
+  document.getElementById('q-pts').textContent=`${qqScore} correctas`;
+  document.getElementById('q-prog').style.width=`${((qqIdx+1)/qqArr.length)*100}%`;
+  document.getElementById('q-tag').textContent=q.tag;
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-fb').classList.add('hidden');
+  document.getElementById('q-next').classList.add('hidden');
+  document.getElementById('q-opts').innerHTML=q.opts.map((o,i)=>`<button class="qopt" onclick="answerQ(${i})">${o}</button>`).join('');
+}
+
+function answerQ(idx){
+  if(qqAnswered)return; qqAnswered=true;
+  const q=qqArr[qqIdx];
+  document.querySelectorAll('.qopt').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.correct)b.classList.add('correct');
+    else if(i===idx&&idx!==q.correct)b.classList.add('wrong');
+    else b.classList.add('disabled');
+  });
+  const ok=idx===q.correct;
+  if(ok)qqScore++;else qqErrors.push({q:q.q,chosen:q.opts[idx],correct:q.opts[q.correct],explain:q.explain});
+  const fb=document.getElementById('q-fb');
+  fb.className=`card mb-4 ${ok?'card-em':'card-red'}`;
+  fb.innerHTML=`<p class="font-bold text-sm mb-1" style="color:${ok?'var(--em)':'#FCA5A5'}">${ok?'✓ Correcto':'✗ Incorrecto'}</p><p style="font-size:.86rem;color:var(--muted2)">${q.explain}</p>`;
+  fb.classList.remove('hidden');
+  const nb=document.getElementById('q-next');
+  nb.textContent=qqIdx<qqArr.length-1?'Siguiente →':'Ver resultados →';
+  nb.classList.remove('hidden');
+}
+
+function nextQ(){qqIdx++;if(qqIdx>=qqArr.length){showResults();return}renderQ()}
+
+function showResults(){
+  document.getElementById('quiz-scr').classList.add('hidden');
+  const pct=Math.round((qqScore/qqArr.length)*100);
+  const em=pct>=90?'🏆':pct>=70?'⭐':pct>=50?'📚':'🔄';
+  const msg=pct>=90?'¡Excelente dominio de la materia!':pct>=70?'Muy bien. Repasa los errores.':pct>=50?'Buen intento. Refuerza los temas marcados.':'Sigue practicando. Revisa el módulo de Concepto.';
+  document.getElementById('res-em').textContent=em;
+  document.getElementById('res-pct').textContent=pct+'%';
+  document.getElementById('res-msg').textContent=msg;
+  document.getElementById('r-ok').textContent=qqScore;
+  document.getElementById('r-err').textContent=qqArr.length-qqScore;
+  document.getElementById('r-p').textContent=pct+'%';
+  document.getElementById('r-errors').innerHTML=qqErrors.length
+    ?qqErrors.map(e=>`<div class="card card-red"><p class="font-bold text-sm mb-1" style="color:#FCA5A5">${e.q}</p><p class="text-xs mb-1 muted">Tu respuesta: <span style="color:#FCA5A5">${e.chosen}</span></p><p class="text-xs mb-1 muted">Correcta: <span style="color:var(--em)">${e.correct}</span></p><p class="text-xs muted">${e.explain}</p></div>`).join('')
+    :'<p class="muted text-center">¡Sin errores! 🎉</p>';
+  const best=parseInt(localStorage.getItem('aa_best')||'0');
+  if(pct>best){localStorage.setItem('aa_best',pct);document.getElementById('home-best').textContent=pct+'%';document.getElementById('best-disp').textContent=pct+'%';}
+  document.getElementById('quiz-res').classList.remove('hidden');
+  updateProg();
+}
+
+// ═══════════════════════════ UTILS ═══════════════════════════════
+
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr}
+
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.opacity='1';setTimeout(()=>{t.style.opacity='0'},2000)}
+
+function updateProg(){
+  const total=Object.values(FLASH_DECKS).flat().length;
+  const lc=[...learned].filter(k=>{const[d,i]=k.split('-');return FLASH_DECKS[d]&&parseInt(i)<FLASH_DECKS[d].length;}).length;
+  const pct=Math.min(100,Math.round((lc/total)*100));
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-fill').style.width=pct+'%';
+}
+
+// ═══════════════════════════ PWA ═════════════════════════════════
+
+let dp=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;setTimeout(()=>{document.getElementById('install-banner').style.display='block'},4000)});
+document.getElementById('install-btn')?.addEventListener('click',async()=>{if(!dp)return;dp.prompt();const{outcome}=await dp.userChoice;if(outcome==='accepted'){document.getElementById('install-banner').style.display='none';showToast('App instalada ✓')}dp=null});
+window.addEventListener('online',()=>{document.getElementById('offline-bar').style.display='none'});
+window.addEventListener('offline',()=>{document.getElementById('offline-bar').style.display='block'});
+if(!navigator.onLine)document.getElementById('offline-bar').style.display='block';
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(r=>console.log('[AA] SW:',r.scope)).catch(e=>console.warn('[AA] SW fail:',e)));
+
+// ═══════════════════════════ INIT ════════════════════════════════
+
+function init(){
+  const b=localStorage.getItem('aa_best');
+  if(b){document.getElementById('home-best').textContent=b+'%';document.getElementById('best-disp').textContent=b+'%'}
+  renderCaract(); renderViciosView(); renderPrincipios(); renderExtincion(); renderFlash(); updateProg();
+  const hash=location.hash.replace('#','');
+  if(hash&&document.getElementById('view-'+hash))showView(hash);
+}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
